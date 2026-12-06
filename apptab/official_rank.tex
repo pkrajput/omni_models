@@ -1,0 +1,30 @@
+% Generated from RESULTS_FOR_WRITING.md by gen_apptab.py; numbers copied cell by cell.
+% source: 4.4 (results_maeb_20261117/ranking_fleurs_t2a.json; published scores of the mteb results repository)
+\begin{table}[H]
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lc@{}}
+    \toprule
+    Model & hit@5 \\
+    \midrule
+    google/embeddinggemma-2 (EmbeddingGemma 2) & 0.978 \\
+    \emph{Ours:} Jina nano repaired + centring & 0.860 \\
+    \emph{Ours:} Jina nano repaired with 10 min (0.85B) & 0.839 \\
+    BidirLM/BidirLM-Omni-2.5B-Embedding & 0.735 \\
+    LCO-Embedding/LCO-Embedding-Omni-3B & 0.712 \\
+    LCO-Embedding/LCO-Embedding-Omni-7B & 0.684 \\
+    Haon-Chen/e5-omni-7B & 0.599 \\
+    Haon-Chen/e5-omni-3B & 0.544 \\
+    Tevatron/OmniEmbed-v0.1 & 0.300 \\
+    EximiusLabs/fusion-embedding-2-2b-preview & 0.143 \\
+    Qwen/Qwen2.5-Omni-3B & 0.028 \\
+    Qwen/Qwen2.5-Omni-7B & 0.023 \\
+    Qwen/Qwen2-Audio-7B & 0.015 \\
+    OpenMuQ/MuQ-MuLan-large & 0.010 \\
+    \midrule
+    jinaai/jina-embeddings-v5-omni-nano (not repaired; read directly) & 0.630 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Official task \texttt{FleursT2ARetrieval}: mean hit@5 over the 101 languages we ran (of 102), from the scores published in the \texttt{mteb} results repository, with our two systems inserted. The list is partial: the repository tree is truncated by the hosting site. The first entry is the original EmbeddingGemma~2 (	exttt{google/embeddinggemma-2}). The last row is the published score of the model we repair.}
+  \label{tab:officialrank}
+\end{table}

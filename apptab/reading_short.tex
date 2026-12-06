@@ -1,0 +1,26 @@
+% Generated from RESULTS_FOR_WRITING.md by gen_apptab.py; numbers copied cell by cell.
+% source: 6.7b (results_repair_reading_models_20261128/result.json)
+\begin{table}[H]
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+     & \multicolumn{2}{c}{e5-omni-3B} & \multicolumn{2}{c}{BidirLM-Omni} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    Measure & not repaired & repaired & not repaired & repaired \\
+    \midrule
+    Reading test, African & 0.340 & 0.925 & 0.560 & 0.895 \\
+    Reading test, well-resourced & 0.840 & 1.000 & 1.000 & 1.000 \\
+    \midrule
+    \atot{} African, raw & 0.023 & 0.584 & 0.254 & 0.545 \\
+    \atot{} African, centred & 0.479 & 0.680 & 0.557 & 0.634 \\
+    \ttoa{} African, raw & 0.086 & 0.286 & 0.434 & 0.480 \\
+    \ttoa{} African, centred & 0.586 & 0.796 & 0.580 & 0.604 \\
+    \midrule
+    \atot{} well-resourced, raw & 0.752 & 1.000 & 0.989 & 0.982 \\
+    \atot{} well-resourced, centred & 0.998 & 1.000 & 0.998 & 0.993 \\
+    \bottomrule
+  \end{tabular}
+  \caption{The ten-minute repair on two models with a reading defect, one seed each: four African languages never heard by the repair and four well-resourced ones, R@1 among 140 candidates.}
+  \label{tab:readingshort}
+\end{table}

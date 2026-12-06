@@ -1,0 +1,46 @@
+% RQ3. Transfer and regressions, formerly spread across repair and centring sections.
+\section{RQ3. How far do the gains transfer?}
+\label{sec:transfer}
+
+Transfer holds across languages, speech settings and several model families, but preservation of other capabilities is not universal.
+We therefore report the gains together with the cases where averages conceal a loss.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_open_curve3.pdf}
+  % source: figures/fig_open_curve3.json (6.4, 6.7b four cells on all languages; Gemma: 4.4)
+  \caption{Transfer across the official FLEURS task after ten minutes of Wolof tuning. Each curve independently sorts the 101 languages by text-to-audio hit@5, so a rank need not denote the same language across curves. Dashed curves show released models, solid curves show tuning, and dotted curves add centring. Grey shows published EmbeddingGemma~2. Jina uses a published baseline, while e5 and LCO use our runs. LCO uses version 2605. Each repaired curve uses one seed, and the benchmark includes Wolof. Per-language regressions are discussed in Section~\ref{sec:transfer}.}
+  \label{fig:open}
+\end{figure*}
+
+\paragraph{Languages absent from tuning.}
+On the official FLEURS task, Jina nano rises from the published 0.630 to 0.839 hit@5 over 101 languages, a gain of 0.209 \ci{0.181}{0.237} over languages. % source: 6.4
+Using the 0.01 change threshold, 97 languages improve, four are unchanged and none declines. Three tuning seeds give similar means (Appendix~\ref{app:maeb}). % source: 6.4
+This benchmark includes Wolof, so the aggregate is not an entirely unseen-language result.
+In the reverse, audio-to-text direction, the 20 African languages other than Wolof rise from 0.463 to 0.900 hit@5 (Appendix~\ref{app:a2t}). % source: 6.9
+The language-level curves in Figure~\ref{fig:open} show that gains also extend beyond the weakest languages.
+
+\paragraph{A new corpus and a new speech setting.}
+The WAXAL results in Table~\ref{tab:fix} use neither the tuning corpus nor the tuning language.
+All four repaired families improve on this spontaneous speech despite being tuned on read speech.
+For e5, LCO and BidirLM, all 19 WAXAL languages improve with tuning alone. % source: 6.9
+Jina's improvement is also stable across three seeds.
+On Common Voice, another read-speech corpus, its mean gain is smaller, 0.039 \ci{0.034}{0.045}, with 94 languages improving and one declining (Table~\ref{tab:fix}). % source: 6.6
+Some of the larger FLEURS gain may therefore reflect adaptation to that corpus.
+WAXAL provides evidence that the effect also transfers beyond it.
+
+\paragraph{Model families and retrieval directions.}
+The recipe improves audio-to-text retrieval in each of the five models repaired across four families, including Jina small (Appendix~\ref{app:readingrepair}).
+The reverse direction is less consistent.
+BidirLM gains little from tuning on top of centring in official text-to-audio retrieval.
+On WAXAL, e5's raw text-to-audio score also fails to improve despite its large audio-to-text gain (Appendix~\ref{app:corrections}).
+Improving a spoken query's ranking of texts does not guarantee an equal gain when text ranks recordings.
+
+\paragraph{Gains can coexist with regressions.}
+Without centring, e5 improves its official FLEURS average but lowers 24 languages, all outside Africa. Adding centring removes those losses relative to the released baseline. % source: 6.7b
+LCO still loses on three languages with both corrections, and adding centring to tuned Jina lowers three languages relative to tuning alone (Table~\ref{tab:fourcells} and Appendix~\ref{app:maeb}). % source: 6.7b, 6.4
+On other audio tasks, tuned Jina retains or improves the measured English speech scores but loses 0.027 on environmental sounds (Table~\ref{tab:noharm}). % source: 6.8
+That drop is below the predeclared 0.05 cost threshold, but it is still a loss.
+These checks cover selected audio tasks, not all capabilities of every model.
+
+\rqanswer{Answer to RQ3}{The gains transfer to languages absent from tuning, spontaneous speech and several model families (Table~\ref{tab:fix} and Figure~\ref{fig:open}). They do not preserve every score. Per-language regressions, weak reverse-direction gains and the environmental-sound loss rule out a blanket no-degradation claim.}

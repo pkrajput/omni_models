@@ -1,0 +1,37 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Why read speech is not enough.}
+The dataset papers describe different speech conditions.
+FLEURS uses translated written prompts read by native speakers, with recording checks against the supplied text \citep{conneau2023fleurs}.
+WAXAL asks speakers to describe images in their own words and records them in their everyday environments \citep{diack2026waxal}.
+Changes in wording, delivery and recording conditions are therefore plausible contributors to the gap.
+Our comparison does not separate their effects, and it cannot rule out different exposure during pretraining.
+The interventions answer a narrower question. Much of the WAXAL retrieval loss can be reduced without using WAXAL speech-text pairs for tuning.
+That points to failures in using and aligning existing representations, alongside any limits in what the models learned.
+
+\paragraph{What can explain the source-language effect?}
+Previous speech studies show that source selection depends on more than a language's resource level.
+\citet{liebl2026selection} find that useful criteria, including geographic proximity and phonological overlap, differ by target language in cross-lingual phonetic recognition.
+\citet{mitsumori2025selection} show that selecting individual donor clips by acoustic similarity can improve low-resource speech recognition.
+These findings make linguistic similarity and the choice of recordings plausible explanations for RQ4.
+All of our source samples come from FLEURS, which limits broad corpus differences but does not equate their speakers, sounds or sentence content.
+We did not control these factors separately.
+The literature supports testing them, not assigning the observed African-source advantage to one of them.
+Repeated samples with matched duration and speaker coverage would help distinguish a language effect from a sample effect.
+
+\paragraph{What the diagnosis establishes.}
+The strongest evidence for an interface failure combines three observations in Jina nano.
+The early encoder is unchanged, sentence matching improves after tuning, and gains extend to languages absent from tuning.
+This supports reuse of information already present in the model.
+It does not show that every relevant speech feature is preserved, or that the projector alone causes the loss.
+The reading test also measures sentence identity, so success can depend on lexical or acoustic cues without full semantic understanding.
+A stronger test of spoken search would retrieve relevant documents whose wording differs from the query.
+
+\paragraph{Choosing the next intervention.}
+For an existing model, a small diagnostic set can reveal whether transcript retrieval and sentence matching fail together.
+Centring can then test how much of the loss comes from the average speech-text offset.
+If sentence matching remains weak, audio-interface tuning is a useful candidate.
+Both steps should be checked in the intended retrieval direction and speech setting, with per-language scores and selected checks for regressions.
+These corrections have different data needs. Tuning uses paired source-language data, while centring needs unpaired target-language data.
+Neither removes the need to collect evaluation data or to improve models where useful representations are still missing.

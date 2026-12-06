@@ -1,0 +1,19 @@
+% Section 6 -- related work. Keys of refs.bib only; everything else is a \todocite{}.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Speech and text in one space.}
+SAMU-XLSR \citep{khurana2022samu} and SONAR \citep{duquenne2023sonar} distil a text encoder into a speech encoder, as \citet{reimers2020making} do across languages for text.
+Omni embedding models instead pass the audio to the language model that embeds the text \citep{xiao2025lco,chen2026e5omni,boizard2026bidirlm,hoenicke2026jina,schechtervera2026embeddinggemma2}, and MAEB \citep{elassadi2026maeb} extends MTEB \citep{muennighoff2023mteb} to rank them on audio.
+These works train new models and report averages over languages.
+We examine failure patterns in existing models and test how much a small audio-interface update can recover.
+
+\paragraph{The modality gap and its corrections.}
+Contrastive models place each modality in its own region of the shared space \citep{liang2022mind,radford2021clip}, and removing the common mean improves word vectors \citep{mu2018allbutthetop}; hubness corrections such as CSLS address a related effect in cross-lingual retrieval \citep{conneau2018word,radovanovic2010hubs}.
+We do not propose centring.
+We measure what it recovers on speech in languages the models handle badly, show that it does not replace reading where reading fails, and show how it combines with a repair.
+
+\paragraph{Data for LRLs.}
+Speech recognition has reached more languages by collecting more data \citep{radford2023whisper,pratap2024mms,omnilingual2025}, and spontaneous African speech has only recently become available at scale \citep{diack2026waxal}.
+For retrieval with omni models, our results point to a cheaper first step, which is to test whether a model already holds the speech of a language before collecting data for it, and to test a small update of the audio interface.

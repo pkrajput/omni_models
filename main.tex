@@ -1,0 +1,72 @@
+% ACL long paper. Compile with: pdflatex main && bibtex main && pdflatex main && pdflatex main
+% Every number carries a "% source:" comment giving the section of RESULTS_FOR_WRITING.md
+% (version of 3 December 2026) or the result file it names.
+% Anything missing is a red \todo{}, \todocite{} or \pend{}: search for them before submission.
+% For the arXiv version: replace [review] by [preprint] and fill in the author block.
+\documentclass[11pt]{article}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+
+% Compact, non-floating answers keep each RQ's takeaway with its evidence.
+\newcommand{\rqanswer}[2]{%
+  \par\medskip\noindent
+  \begingroup\setlength{\fboxsep}{6pt}%
+  \fcolorbox{black!35}{black!3}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \small\textbf{#1}\par\smallskip #2}}%
+  \endgroup\par\medskip
+}
+
+% Visible placeholders. None may remain at submission.
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+\newcommand{\todocite}[1]{\textcolor{red}{[CITE: #1]}}
+\newcommand{\pend}{\textcolor{red}{pend.}} % result still being computed (RESULTS_FOR_WRITING.md, 6.9)
+
+\newcommand{\atot}{A$\rightarrow$T}   % audio -> text
+\newcommand{\ttoa}{T$\rightarrow$A}   % text -> audio
+\newcommand{\ci}[2]{[#1,\,#2]}        % 95% interval
+\newcommand{\ra}{$\rightarrow$}
+
+\title{Where Omni Speech Retrieval Fails, and What Small Corrections Recover}
+
+\author{Anonymous Author(s) \\
+  Anonymous Affiliation \\
+  \texttt{anonymous@example.org}}
+% \todo: author list and affiliations (RESULTS_FOR_WRITING.md, section 10).
+
+\begin{document}
+\maketitle
+
+\input{front}
+\input{sec2_setup}
+\input{sec3_already}
+\input{sec4_repair}
+\input{sec5_transfer}
+\input{sec6_sources}
+\input{sec7_discussion}
+\input{sec6_related}
+\input{sec7_conclusion}
+
+\input{limitations}
+\input{ethics}
+
+\bibliography{refs}
+
+\appendix
+\onecolumn
+\raggedbottom
+\input{appendix}
+
+\end{document}

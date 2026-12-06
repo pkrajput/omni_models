@@ -1,0 +1,63 @@
+% Methods and experimental scope, moved before all numerical results.
+\section{Methodology}
+\label{sec:setup}
+
+We separate diagnosis from correction.
+RQ1 examines what speech information survives along the retrieval path.
+RQ2 compares the two corrections, RQ3 tests their transfer and costs, and RQ4 changes the tuning language while keeping the training recipe fixed.
+
+\paragraph{Models and data.}
+The eight models cover five families, EmbeddingGemma~2 \citep{schechtervera2026embeddinggemma2}, Jina v5 omni nano and small \citep{hoenicke2026jina}, LCO-Embedding-Omni 3B and 7B \citep{xiao2025lco}, e5-omni 3B and 7B \citep{chen2026e5omni}, and BidirLM-Omni \citep{boizard2026bidirlm}.
+Their sizes range from 0.58B to 8.3B parameters, excluding the unused image encoder (Appendix~\ref{app:models}). % source: original sec2_setup, model sizes
+We use ``Gemma'' for EmbeddingGemma~2 below.
+FLEURS supplies read speech in 14 well-resourced and nine African languages for the main diagnostic comparison \citep{conneau2023fleurs}. % source: original sec2_setup
+Smaller comparisons use four languages per group, as stated in each table.
+WAXAL supplies image-prompted spontaneous speech in 19 African languages \citep{diack2026waxal}.
+We also use ten corpora outside FLEURS and the official FLEURS and Common Voice retrieval tasks (Appendices~\ref{app:outside} and~\ref{app:official}). % source: original sec2_setup
+
+\paragraph{Retrieval measures.}
+Audio-to-text retrieval (\atot) ranks transcripts for a spoken sentence.
+Text-to-audio retrieval (\ttoa) ranks recordings for a written sentence.
+Our diagnostic protocol reports recall at rank one (R@1), the fraction of queries whose first result is correct.
+The initial FLEURS comparison uses 200 candidates. Comparisons with centring use 140 candidates, with 50 other items held out to estimate the means. % source: original sec2_setup, tab:source, tab:predfull
+The WAXAL correction comparison uses the same 140 candidates in all conditions. % source: original tab:fix, app:waxal, tab:gemmawaxal
+Scores from different candidate pools are not direct estimates of a correction's effect.
+The official MAEB tasks use the data, splits and scorer of \texttt{mteb} 2.23.0 \citep{muennighoff2023mteb}.
+They report hit@5 for text-to-audio retrieval over 101 FLEURS languages and 117 Common Voice languages. % source: original sec2_setup
+The former includes Wolof, our main tuning language. We distinguish that full benchmark from tests that exclude the tuning language.
+Intervals are 95\% bootstrap intervals over queries, or over languages where stated \citep{koehn2004statistical}.
+For the official per-language counts, a change must exceed 0.01 to count as a gain or loss. % source: app:maeb, tab:fourcells
+
+\paragraph{Diagnosing sentence content.}
+The reading test retrieves a second speaker's recording of the same sentence among 50 sentences in the same language.
+Both sets of audio vectors are centred, and no text is used (Appendix~\ref{app:diagnosis}). % source: original sec3_already
+Success shows that the vectors preserve sentence identity across speakers.
+It does not establish full semantic understanding.
+We apply this test to final embeddings across families and at successive depths in Jina nano.
+Mean pooling of encoder frames is a coarse probe, so we interpret differences between language groups alongside the effect of tuning.
+
+\paragraph{Audio-interface tuning.}
+The main repair uses 44 clips from FLEURS-train Wolof, totalling ten minutes. % source: 6.3, original sec4_repair
+For Jina nano we update the audio projector and the last four audio-encoder layers.
+The remaining encoder layers, the language model and the text path stay fixed.
+Thus ``interface tuning'' includes the final encoder layers, not only the projector.
+We use symmetric InfoNCE \citep{oord2018cpc} between each recording and its transcript vector, with AdamW, learning rates of $10^{-4}$ for the projector and $2\times10^{-5}$ for the encoder, temperature 0.05, batch size 24 and 120 steps. We retain the final checkpoint. % source: 6.3
+The same recipe is applied to other models, with architecture-specific parameter sets listed in Appendix~\ref{app:readingrepair}.
+RQ4 replaces Wolof with other source languages or shuffles its transcript pairs.
+
+\paragraph{Unlabelled centring.}
+For each target language, we subtract the mean audio vector from every audio vector and the mean text vector from every text vector.
+Each mean uses about 50 held-out items. The clips and texts need not be paired. % source: original sec5_centring, 6.1
+On the official FLEURS task, means come from the validation split (Appendix~\ref{app:maeb}).
+Centring is an existing operation \citep{mu2018allbutthetop,liang2022mind}.
+We measure its effect alone and after interface tuning.
+It requires data from the target language and speech setting, so it is target adaptation even though it uses no labels.
+
+\paragraph{Controls and uncertainty.}
+We retain the dated predictions and stopping rules written before experiments, including failed predictions (Appendix~\ref{app:predictions}).
+The WAXAL centring results for Gemma and the two Jina models, and audio-to-text ranking on the official FLEURS data, had no prior prediction. % source: original sec2_setup
+Seed counts are reported with the results.
+All evaluation corpora are public and could have appeared in base-model training.
+Paired comparisons isolate the effect of our correction on the tested data, but cannot establish performance on speech unseen during pretraining.
+Our Wolof training clips were checked for overlapping sentence identifiers and text in the tested splits (Appendix~\ref{app:contamination}).
+The published Jina baseline also uses a different evaluation wrapper, a qualification we retain when reporting official scores.

@@ -1,0 +1,67 @@
+% Problem-first abstract and introduction. Numerical findings follow the methodology.
+\begin{abstract}
+Spoken search remains difficult in low-resource languages (LRLs), where errors in speech recognition and translation can prevent a query from reaching the right text.
+Omni embedding models offer a direct route by mapping speech and text into a shared vector space.
+Yet strong averages on read speech in FLEURS hide large gaps in African LRLs, and even the leading model struggles on spontaneous speech in WAXAL.
+These failures suggest a need for more training data, but retrieval scores alone cannot tell whether a model lacks the speech content or fails to use what it already holds.
+We study eight models from five families and distinguish two points of failure.
+The audio interface can fail to make speech usable by the language model, or the final speech vectors can retain sentence content while remaining poorly aligned with text.
+A test that matches recordings of the same sentence across speakers helps distinguish these cases, while layer-wise analysis of Jina nano supports an interface failure.
+Tuning the audio interface, including the final encoder layers, on ten minutes of read speech in one African language raises audio-to-text retrieval by 22 to 40 percentage points on unseen spontaneous speech across four families. % source: tab:fix, WAXAL, repair minus released, rounded
+Centring on fifty unlabelled clips and unpaired texts improves all five families and adds to tuning in the four repaired families. % source: tab:fix, WAXAL
+Gains extend to languages absent from tuning, although some tasks and languages regress.
+The results show that useful speech representations are already present in these models.
+Before collecting large new training sets, it is worth testing whether a small correction can make those representations useful for retrieval.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Spoken search in low-resource languages (LRLs) can fail before a query reaches the search engine.
+A system may first have to recognise the speech, then translate it, then match the resulting text to a document.
+Each step depends on language support, and errors can pass from one step to the next.
+Omni embedding models offer a direct path.
+They place speech and text in a shared vector space, where a spoken query can be matched against written text without first producing a transcript \citep{schechtervera2026embeddinggemma2,hoenicke2026jina,xiao2025lco,chen2026e5omni,boizard2026bidirlm}.
+This makes them a promising basis for spoken search where transcribed data are scarce.
+
+Their benchmark results do not tell the whole story.
+The FLEURS retrieval task in MAEB evaluates speech read from written sentences \citep{conneau2023fleurs,elassadi2026maeb}.
+An average over languages can hide failures in African LRLs, and success on read speech does not establish success on spontaneous speech.
+WAXAL tests a different setting, with speakers describing images in their own words \citep{diack2026waxal}.
+In our experiments, even the model that leads on FLEURS struggles in this setting.
+The gap matters because spoken search must handle how people speak, beyond how they read a supplied sentence.
+
+More transcribed speech is one way to address this gap.
+It also assumes that the missing resource is knowledge the model has yet to learn.
+A low retrieval score cannot establish that.
+Speech passes through an audio encoder and an interface into a language model before becoming a vector used for search.
+The interface may fail to make useful audio features available to the language model.
+Alternatively, the final vector may preserve the sentence content but place it too far from the matching text.
+Both failures produce a wrong result, but they call for different corrections.
+We therefore ask where the retrieval path fails before deciding what additional training it needs.
+
+We study these failures across eight models from five families.
+A text-free test asks whether one recording retrieves the same sentence spoken by another person.
+This tests whether the audio vectors preserve sentence identity independently of their alignment with text.
+We then compare two corrections, audio-interface tuning on a small set of transcribed clips and centring speech and text vectors using unlabelled data.
+The first changes how speech enters the language model.
+The second removes the average offset of each modality in the output space.
+We evaluate them separately and together on read and spontaneous speech, including languages absent from tuning.
+
+\paragraph{Research questions.}
+The evaluation answers four questions in order.
+\begin{enumerate}
+  \setlength{\itemsep}{3pt}
+  \setlength{\parskip}{0pt}
+  \item[\textbf{RQ1}] Where does African speech fail in omni embedding models, at the audio interface or through a shift in the output space?
+  \item[\textbf{RQ2}] How much performance can be recovered at each stage through lightweight audio-interface tuning, unlabelled centring, or both?
+  \item[\textbf{RQ3}] Do these gains generalize across unseen languages, spontaneous speech, and model families without degrading other capabilities?
+  \item[\textbf{RQ4}] How do the results change when the interface is tuned on alternative source languages?
+\end{enumerate}
+
+The results show that poor retrieval can conceal useful speech representations.
+In Jina nano, changing the audio interface makes African sentence content recoverable while leaving most of the encoder and the entire language model fixed.
+Other models preserve sentence identity but benefit from correcting the output space.
+These findings support a small-data route to improving retrieval, with gains that extend beyond the tuning language and its recording style.
+They also set limits on that route, since neither correction helps every task or language.
+Our contribution is an account of where retrieval fails, evidence for how much each correction recovers, and tests of how far those gains transfer.

@@ -1,0 +1,54 @@
+% RQ4. Existing source-language experiment, separated from transfer claims.
+\section{RQ4. Does the source language matter?}
+\label{sec:sources}
+
+The gain does not depend on Wolof alone, but source languages are not interchangeable.
+Table~\ref{tab:source} changes the ten-minute source while keeping the model and training recipe fixed.
+The nine African test languages are absent from every source condition.
+
+\begin{table}[t]
+  \centering\small
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    & \multicolumn{2}{c}{9 African} & 14 W-R \\
+    \cmidrule(lr){2-3}
+    Ten minutes of & raw & centred & raw \\
+    \midrule
+    nothing (released)          & 0.183 & 0.503 & 0.785 \\
+    Wolof, shuffled transcripts & 0.259 & 0.361 & 0.800 \\
+    English                     & 0.481 & 0.744 & 0.896 \\
+    Persian                     & 0.474 & 0.569 & 0.891 \\
+    Mongolian                   & 0.558 & 0.710 & 0.904 \\
+    Khmer                       & 0.569 & 0.684 & 0.891 \\
+    Luxembourgish               & 0.638 & 0.772 & 0.927 \\
+    Wolof                       & 0.724 & 0.825 & 0.919 \\
+    Umbundu                     & 0.730 & 0.840 & 0.909 \\
+    Fula                        & 0.750 & 0.854 & 0.909 \\
+    Shona                       & \textbf{0.762} & 0.853 & 0.920 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Changing the tuning language for Jina nano with the same ten-minute budget and training recipe. All source languages are excluded from these test groups. Raw R@1 uses 200 candidates and centred R@1 uses 140, so comparisons should be made within columns. One seed per source except Wolof, whose three raw African means differ by at most 0.002. W-R denotes well-resourced languages.}
+  \label{tab:source}
+\end{table}
+
+\paragraph{Several African sources give similar gains.}
+Wolof, Umbundu, Fula and Shona bring Jina nano to roughly 0.72 to 0.76 raw R@1 on the African test group (Table~\ref{tab:source}). % source: 6.3b
+All improve well-resourced languages as well.
+A separate official-task check compares Wolof and Shona tuning on the 99 languages that exclude both sources.
+Their mean scores are nearly identical, 0.838 and 0.839. Shona gives 94 gains and no losses under the stated threshold. % source: 6.3b, original sec4_repair
+This supports transfer from more than one African source, without establishing an order among them.
+
+\paragraph{Other sources help less.}
+English recovers about half the raw gain of Wolof on the African test group.
+Persian, Mongolian, Khmer and Luxembourgish also improve retrieval, but none reaches the African-source results in this experiment (Table~\ref{tab:source}).
+A poor released score in the source language does not by itself identify a good source for tuning.
+The source test uses one model and mostly one seed per language, so it cannot establish a general ranking.
+
+\paragraph{Correct speech-text pairs matter.}
+Shuffling the transcripts of the same Wolof clips leaves raw retrieval far below the correctly paired repair.
+With centring, this control falls below the released model in the same column (Table~\ref{tab:source}).
+Exposure to the sounds and texts alone does not reproduce the gain.
+Their correspondence is part of what the repair learns.
+
+\rqanswer{Answer to RQ4}{Wolof is not a unique source. The other tested African sources give similar gains, while the tested non-African sources give smaller gains (Table~\ref{tab:source}). Correct clip-transcript pairs matter. The experiment does not isolate which linguistic or recording properties make a source effective.}

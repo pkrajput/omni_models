@@ -1,0 +1,26 @@
+% Generated from RESULTS_FOR_WRITING.md by gen_apptab.py; numbers copied cell by cell.
+% source: 6.1 (results_labelfree_both_ways_20261113/results.json)
+\begin{table}[H]
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lllccccc@{}}
+    \toprule
+    Model & Corpus & Languages & None & Audio only & Both sides & Gain of both sides [95\%] & Standardised \\
+    \midrule
+    Jina nano & FLEURS & well-resourced & 0.824 & 0.871 & 0.876 & +0.052 [+0.040, +0.063] & 0.880 \\
+    Jina nano & FLEURS & African & 0.323 & 0.393 & 0.498 & +0.175 [+0.151, +0.202] & 0.517 \\
+    Jina small & FLEURS & well-resourced & 0.869 & 0.893 & 0.899 & +0.030 [+0.021, +0.038] & 0.903 \\
+    Jina small & FLEURS & African & 0.450 & 0.508 & 0.593 & +0.143 [+0.121, +0.165] & 0.598 \\
+    LCO-3B & FLEURS & well-resourced & 0.996 & 0.996 & 0.995 & $-$0.001 [$-$0.003, +0.000] & 0.996 \\
+    LCO-3B & FLEURS & African & 0.474 & 0.460 & 0.721 & +0.248 [+0.224, +0.271] & 0.782 \\
+    Gemma & FLEURS & well-resourced & 0.973 & 0.972 & 0.976 & +0.003 [$-$0.001, +0.006] & 0.975 \\
+    Gemma & FLEURS & African & 0.959 & 0.944 & 0.969 & +0.010 [+0.002, +0.018] & 0.971 \\
+    \midrule
+    Gemma & WAXAL & African (19) & 0.755 & 0.705 & 0.874 & +0.119 [+0.106, +0.133] & 0.871 \\
+    Jina nano & WAXAL & African (19) & 0.243 & 0.268 & 0.395 & +0.152 [+0.136, +0.167] & 0.398 \\
+    Jina small & WAXAL & African (19) & 0.322 & 0.327 & 0.465 & +0.143 [+0.128, +0.158] & 0.469 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Centring, \ttoa{} direction: R@1 among 140 candidates; means estimated on 50 other clips and 50 unpaired texts of the language. ``Audio only'': the audio side alone is centred; ``both sides'': each side is centred by its own mean. ``Standardised'': each dimension is also divided by its standard deviation. FLEURS: 14 well-resourced and 9 African languages; WAXAL: 19 African languages. Centring the audio side alone does not help this direction; centring both sides does.}
+  \label{tab:centringt2a}
+\end{table}

@@ -1,0 +1,22 @@
+% Generated from RESULTS_FOR_WRITING.md by gen_apptab.py; numbers copied cell by cell.
+% source: 6.7b (results_machine2_20261201/result.json)
+\begin{table}[H]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    Model, languages & published & not repaired & centring & repair & both \\
+    \midrule
+    e5-omni-3B, 101 languages & 0.544 & 0.543 & 0.829 & 0.638 & 0.907 \\
+    e5-omni-3B, 21 African & 0.234 & 0.226 & 0.705 & 0.433 & 0.889 \\
+    \midrule
+    LCO-3B, 101 languages & 0.712 & 0.798 & 0.872 & 0.844 & 0.891 \\
+    LCO-3B, 21 African & 0.467 & 0.617 & 0.843 & 0.745 & 0.888 \\
+    \midrule
+    Languages up / down by $>$0.01, e5-omni-3B &  &  & 96 / 0 & 72 / 24 & 96 / 0 \\
+    Languages up / down by $>$0.01, LCO-3B &  &  & 55 / 4 & 52 / 6 & 59 / 3 \\
+    \bottomrule
+  \end{tabular}
+  \caption{The four cells on all 101 languages of the official FLEURS task (text to audio, hit@5): not repaired, centring alone, the ten-minute Wolof repair alone, and both; one seed per repaired model. The published LCO-3B score is of an older version of the model. Bottom rows: languages that move by more than 0.01 against the model not repaired.}
+  \label{tab:fourcells}
+\end{table}

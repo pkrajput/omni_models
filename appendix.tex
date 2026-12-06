@@ -1,0 +1,391 @@
+% Appendix (one column). It holds every result table of RESULTS_FOR_WRITING.md.
+% Tables under apptab/ were generated from that file cell by cell (see the header of each file);
+% the tables typed here were copied from the report named in their "% source:" line.
+% Paths in "% source:" lines are relative to omni_speech_repair/.
+
+\section{Models and Data}
+\label{app:models}
+
+This appendix lists the models, the corpora and the facts we use about the published reference model.
+
+\begin{table}[H]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{4pt}
+  % source: 3 (sizes: sources/model_sizes_20261202.json; licences: local model cards)
+  \begin{tabular}{@{}p{4.2cm}p{4.4cm}p{4.2cm}p{2.3cm}@{}}
+    \toprule
+    Model & Role in this paper & Size & Licence \\
+    \midrule
+    EmbeddingGemma 2 & leading omni model; centring only & 0.58B without the image encoder (0.74B in total) & apache-2.0 \\
+    Jina v5 omni nano (retrieval) & reading defect; the model we open and repair & 0.85B without the image encoder (0.95B in total) & not stated in the local card \\
+    Jina v5 omni small & second size of the same family; repaired & 1.26B without the image encoder (1.65B in total) & cc-by-nc-4.0 \\
+    LCO-Embedding-Omni-3B (2605) & shift defect; repaired & 4.04B without the image encoder (4.70B in total); base Qwen2.5-Omni-3B & apache-2.0 \\
+    LCO-Embedding-Omni-7B & shift; prospective test & 8.3B without the image encoder (8.9B in total) & \todo{licence} \\
+    e5-omni-3B & reading defect, prospective test; repaired & 4.04B without the image encoder (4.70B in total); base Qwen2.5-Omni-3B & mit \\
+    e5-omni-7B & reading defect, prospective test & 8.3B without the image encoder (8.9B in total) & \todo{licence} \\
+    BidirLM-Omni-2.5B-Embedding & reading defect, prospective test; repaired & 2.04B without the image encoder (2.45B in total); base Qwen3, bidirectional & apache-2.0 \\
+    omni-embed-nemotron-3b (NVIDIA) & out of scope: reads speech badly in every language & 4.04B without the image encoder (4.70B in total) & NVIDIA non-commercial \\
+    \bottomrule
+  \end{tabular}
+  \caption{Models. Sizes count every parameter except the image encoder, which no experiment uses; ``3B'' and ``7B'' in model names are nominal. Licences are those of the model cards we downloaded.}
+  \label{tab:models}
+\end{table}
+
+\paragraph{Identifiers.}
+\sloppy
+The official scores are published under these identifiers: Jina nano is \nolinkurl{jinaai/jina-embeddings-v5-omni-nano}, which we use in its retrieval version; LCO-3B is \nolinkurl{LCO-Embedding/LCO-Embedding-Omni-3B}, which we use in its version 2605, and LCO-7B \nolinkurl{LCO-Embedding/LCO-Embedding-Omni-7B}; the e5-omni models are \nolinkurl{Haon-Chen/e5-omni-3B} and \nolinkurl{Haon-Chen/e5-omni-7B}; BidirLM-Omni is \nolinkurl{BidirLM/BidirLM-Omni-2.5B-Embedding}; the out-of-scope model is \nolinkurl{nvidia/omni-embed-nemotron-3b}. % source: 4.4 (official identifiers), 3
+Two candidate models were excluded before any measurement, for reasons written down in advance: Vela-Omni Nano, whose text backbone is English and whose own card reports 16\% audio-to-text R@1 on LibriSpeech, and Ovis-Omni-Embedding-3B, which has no published inference code. % source: 5.2
+
+\paragraph{Language groups.}
+The 14 well-resourced languages are the FLEURS languages of the EuroBERT group, used as reference: French, German, Spanish, Italian, Portuguese, Dutch, Polish, Russian, Turkish, Arabic, Hindi, Vietnamese, Mandarin Chinese and Japanese. % source: 2; list: results_omni_lr_hr_20261113/results.json (by_lang, first group)
+The nine African languages are Hausa, Yoruba, Igbo, Luganda, Swahili, Amharic, Somali, Zulu and Lingala. % source: 2
+The protocol of the reading test and of the prospective predictions uses four languages per group: French, German, Spanish and Japanese; Hausa, Yoruba, Igbo and Luganda. % source: 5.2
+
+\paragraph{Corpora.}
+FLEURS \citep{conneau2023fleurs}: 200 test sentences per language in our protocol, the full test split in the official task. % source: 3
+WAXAL \citep{diack2026waxal}: the test split of its ASR data, 19 African languages, image-prompted descriptions of about 20\,s per clip; 190 clips per language. % source: 3, 6.9, results_lco_and_gemma_weak_20261113/REPORT.md
+Ten corpora outside FLEURS, 190 clips each: Kallaama \citep{gauthier2024kallaama} in Wolof, Pulaar and Sereer; Kunkado \todocite{Kunkado} in Bambara; Common Voice \citep{ardila2020common} in Kalenjin, Swahili, Catalan and Japanese; French Common Voice clips recorded in September 2026; ESLO2 \todocite{ESLO2}, spontaneous French. % source: 3
+
+\section{What the Models Can Have Seen}
+\label{app:contamination}
+
+Every test set in this paper is public, so we read differences for one model on the same data, not levels (Table~\ref{tab:contamination}).
+
+\begin{table}[H]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{4pt}
+  % source: 8b
+  \begin{tabular}{@{}p{3.8cm}p{3.0cm}p{4.0cm}p{4.2cm}@{}}
+    \toprule
+    Test data & Could the base models have seen it? & What we claim on it & What the comparison controls \\
+    \midrule
+    FLEURS, official FLEURS and Common Voice tasks, outside-FLEURS corpora & Yes, all public & differences for one model on the same data: repaired $-$ not repaired, centred $-$ raw & the same base model and test set are used in each pair; unknown pretraining exposure may still affect the size of the gain and its transfer \\
+    WAXAL & Yes; Gemma and WAXAL both come from Google & the same differences; the level of Gemma only as motivation & the same paired comparison; exposure may still inflate absolute scores and affect transfer \\
+    \bottomrule
+  \end{tabular}
+  \caption{What each test set protects against.}
+  \label{tab:contamination}
+\end{table}
+
+\paragraph{Leak check between our training data and the tests.}
+The 44 Wolof sentences of the ten-minute repair come from the FLEURS training split. % source: 8b (results_maeb_20261117/leak_check_repair_fleurs.json)
+They share no sentence identifier with the FLEURS test split of our 32 languages, 11{,}123 test identifiers in all; FLEURS gives a sentence the same identifier in every language. % source: 8b
+They share none with the official task data in Wolof, Yoruba, French and Swahili, and no Wolof test sentence has the same text. % source: 8b
+The validation split used for the centring means is disjoint from both.
+Common Voice is a different corpus, and no WAXAL clip was used to train the repairs evaluated on WAXAL.
+The earlier single-seed repair, trained on Kallaama and WAXAL Wolof clips with no FLEURS data at all, gives the same gain on FLEURS: 0.729 against 0.725. % source: 8b
+The source languages of Table~\ref{tab:source} are drawn from the FLEURS training split by the rule used for Wolof, and the sentences of the test set are excluded. % source: 6.3b
+
+\paragraph{What cannot be checked.}
+We cannot know what each base model saw in its own training.
+Absolute scores on public data may be inflated, and between the leaderboard and spontaneous speech we cannot separate exposure from a change of speech domain. % source: 8b
+
+\section{Additional Results}
+\label{app:results}
+
+\subsection{The gap outside FLEURS}
+\label{app:outside}
+
+The gap of Jina nano holds on ten corpora that are not FLEURS, for read and for spontaneous speech (Table~\ref{tab:outside}).
+The rule written in advance was: contamination does not explain the gap if the gap of Jina nano stays at or above 0.20 and that of Gemma at or below 0.10, for each speech type. % source: results_outside_fleurs_4models_20261113/REPORT.md
+The rule is met.
+None of these corpora is guaranteed absent from the training of the models; only the French Common Voice clips are certainly recent. % source: 4.2
+
+
+\begin{table}[H]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{5pt}
+  % source: 4.2 (results_outside_fleurs_4models_20261113/REPORT.md, both tables)
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Corpus & Jina nano & Jina small & Jina nano repaired & Gemma \\
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{Read, well-resourced}} \\
+    French, Common Voice 27 (Sept.\ 2026) & 0.99 & 0.99 & 1.00 & 0.99 \\
+    Catalan, Common Voice 19 & 0.85 & 0.84 & 0.87 & 0.96 \\
+    Japanese, Common Voice 19 & 0.81 & 0.85 & 0.88 & 0.63 \\
+    \multicolumn{5}{@{}l}{\emph{Read, low-resourced}} \\
+    Kalenjin, Common Voice 19 & 0.55 & 0.68 & 0.77 & 0.89 \\
+    Swahili, Common Voice 19 & 0.53 & 0.61 & 0.73 & 0.86 \\
+    \multicolumn{5}{@{}l}{\emph{Spontaneous, well-resourced}} \\
+    French, ESLO2 (interviews) & 0.90 & 0.84 & 0.94 & 0.94 \\
+    \multicolumn{5}{@{}l}{\emph{Spontaneous, low-resourced}} \\
+    Wolof, Kallaama (radio)$^{\dagger}$ & 0.38 & 0.45 & 0.81 & 0.88 \\
+    Pulaar, Kallaama & 0.37 & 0.43 & 0.86 & 0.94 \\
+    Sereer, Kallaama & 0.10 & 0.09 & 0.69 & 0.75 \\
+    Bambara, Kunkado & 0.28 & 0.38 & 0.74 & 0.84 \\
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{Gap, well-resourced minus low-resourced, at equal speech type [95\%]}} \\
+    Read, \atot & 0.35 \ci{0.29}{0.40} & 0.25 \ci{0.20}{0.30} & 0.17 \ci{0.12}{0.22} & $-0.02$ \ci{-0.06}{+0.03} \\
+    Spontaneous, \atot & 0.61 \ci{0.56}{0.66} & 0.50 \ci{0.44}{0.56} & 0.16 \ci{0.12}{0.21} & $+0.09$ \ci{+0.05}{+0.13} \\
+    Read, \ttoa & 0.25 \ci{0.20}{0.31} & 0.22 \ci{0.17}{0.27} & 0.18 \ci{0.13}{0.23} & $-0.01$ \ci{-0.04}{+0.03} \\
+    Spontaneous, \ttoa & 0.51 \ci{0.44}{0.56} & 0.52 \ci{0.45}{0.58} & 0.25 \ci{0.20}{0.29} & $+0.07$ \ci{+0.02}{+0.12} \\
+    \bottomrule
+  \end{tabular}
+  \caption{\atot{} R@1 among 190 on ten corpora outside FLEURS, and gaps in both directions. ``Repaired'': Jina nano after the ten-minute Wolof repair (one seed). $^{\dagger}$Kallaama Wolof supplied 74 of the 87 clips of that repair, so this cell is not a language never heard. The read-speech gap of Gemma is helped by its weak Japanese; without Japanese it would be about $+0.10$.}
+  \label{tab:outside}
+\end{table}
+
+\subsection{WAXAL by language}
+\label{app:waxal}
+
+On spontaneous speech, Gemma is below 0.80 in 13 of 19 languages, and the repaired Jina nano comes close to it from a much lower start (Table~\ref{tab:waxal}).
+Three languages are also in FLEURS, where Gemma scores higher: Amharic 0.87 against 0.54 here, Lingala 0.98 against 0.68, Luganda 0.94 against 0.87. % source: 4.3, results_lco_and_gemma_weak_20261113/REPORT.md
+WAXAL has no well-resourced language, so it gives a level and not a gap. % source: 4.3
+
+\begin{table}[H]
+  \centering\small
+  \setlength{\tabcolsep}{6pt}
+  % source: 4.3 (results_lco_and_gemma_weak_20261113/REPORT.md, section 2)
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Language & Gemma & Jina nano & Jina small & Jina nano repaired \\
+    \midrule
+    Tigrinya & 0.41 & 0.24 & 0.36 & 0.42 \\
+    Ikposo & 0.45 & 0.06 & 0.09 & 0.58 \\
+    Soga & 0.52 & 0.10 & 0.18 & 0.66 \\
+    Amharic & 0.54 & 0.12 & 0.16 & 0.28 \\
+    Malagasy & 0.56 & 0.20 & 0.33 & 0.45 \\
+    Nyankole & 0.61 & 0.05 & 0.15 & 0.58 \\
+    Ewe & 0.64 & 0.16 & 0.12 & 0.63 \\
+    Acholi & 0.65 & 0.13 & 0.27 & 0.56 \\
+    Dagbani & 0.65 & 0.10 & 0.18 & 0.55 \\
+    Dagaare & 0.65 & 0.10 & 0.10 & 0.55 \\
+    Lingala & 0.68 & 0.30 & 0.43 & 0.78 \\
+    Akan & 0.73 & 0.16 & 0.24 & 0.67 \\
+    Wolaytta & 0.79 & 0.55 & 0.82 & 0.88 \\
+    Oromo & 0.81 & 0.45 & 0.51 & 0.74 \\
+    Fula & 0.85 & 0.48 & 0.67 & 0.88 \\
+    Maa & 0.85 & 0.13 & 0.23 & 0.68 \\
+    Shona & 0.85 & 0.33 & 0.44 & 0.74 \\
+    Luganda & 0.87 & 0.08 & 0.18 & 0.66 \\
+    Sidamo & 0.91 & 0.44 & 0.73 & 0.92 \\
+    \midrule
+    Mean of the 19, R@1 & 0.685 & 0.219 & 0.325 & 0.643 \\
+    Mean of the 19, R@10 & 0.905 & 0.479 & 0.602 & 0.893 \\
+    Languages below 0.80 & 13 & 19 & 18 & 16 \\
+    \bottomrule
+  \end{tabular}
+  \caption{\atot{} R@1 among 190 on WAXAL, without correction. ``Repaired'': Jina nano after the ten-minute Wolof repair (one seed, whose training clips include 13 WAXAL Wolof clips, the same type of speech). None of the 19 languages was used in the repair.}
+  \label{tab:waxal}
+\end{table}
+
+
+\paragraph{Gemma on WAXAL with centring, by language.}
+With the protocol of Table~\ref{tab:fix} (140 clips per language, means from 50 other clips and texts, one run), all 19 languages gain with centring and the number under 0.80 falls from 12 to 2 (Table~\ref{tab:gemmawaxal}); with 140 clips one value has an interval of about $\pm0.08$. % source: 4.3c (results_waxal_seeds_20261125/gemma_per_language.json)
+With 190 candidates and no centring, as in Table~\ref{tab:waxal}, 13 languages are under 0.80. % source: 4.3c note
+
+\begin{table}[H]
+  \centering\small
+  \setlength{\tabcolsep}{5pt}
+  % source: 4.3c (results_waxal_seeds_20261125/gemma_per_language.json)
+  \begin{tabular}{@{}lcc@{\hspace{24pt}}lcc@{}}
+    \toprule
+    Language & raw & centred & Language & raw & centred \\
+    \midrule
+    Tigrinya & 0.44 & 0.83 & Lingala & 0.68 & 0.87 \\
+    Ikposo & 0.45 & 0.72 & Dagaare & 0.69 & 0.86 \\
+    Soga & 0.53 & 0.97 & Akan & 0.79 & 0.96 \\
+    Malagasy & 0.57 & 0.85 & Wolaytta & 0.81 & 0.99 \\
+    Amharic & 0.61 & 0.78 & Oromo & 0.83 & 0.97 \\
+    Runyankole & 0.64 & 0.91 & Fula & 0.85 & 0.96 \\
+    Acholi & 0.66 & 0.88 & Shona & 0.87 & 0.98 \\
+    Ewe & 0.67 & 0.86 & Luganda & 0.89 & 0.96 \\
+    Dagbani & 0.68 & 0.89 & Maa & 0.89 & 0.97 \\
+    & & & Sidamo & 0.94 & 0.96 \\
+    \midrule
+    Mean of the 19 & 0.709 & 0.904 & & & \\
+    \bottomrule
+  \end{tabular}
+  \caption{EmbeddingGemma~2 on WAXAL, \atot{} R@1 among 140, before and after centring both sides.}
+  \label{tab:gemmawaxal}
+\end{table}
+
+\subsection{Official scores}
+\label{app:official}
+
+EmbeddingGemma~2 saturates both official tasks (Table~\ref{tab:officialrank}).
+On \texttt{CommonVoiceMini21T2ARetrieval} (117 languages), the published scores are 0.933 for EmbeddingGemma~2, with nine languages below 0.80; 0.820 for Jina nano; 0.663 for e5-omni-7B; 0.652 for LCO-3B; 0.636 for BidirLM-Omni; and 0.600 for LCO-7B. % source: 4.4
+On the FLEURS task EmbeddingGemma~2 has two languages below 0.80 (Irish 0.796, Hebrew 0.798); BidirLM-Omni and LCO-3B each have 51. % source: 4.4
+These are the published results of \texttt{google/embeddinggemma-2} (revision 914f7f8) in the MTEB results repository; we do not use a third-party variant that adds an audio head tuned on test scores and leads the audio leaderboard. % source: results_maeb_20261117/official_all_models/google__embeddinggemma-2.json, NOTE_BrunoHays_nullspace_model_card.md
+Our own run of EmbeddingGemma~2 on the 101 languages, with the same weights, gives 0.977 against 0.978 published (0.004 apart per language on average), and 0.983 with centring; Irish and Hebrew stay low (0.805 and 0.813). % source: results_eg2_official_20261202/REPORT.md
+In our earlier pilot on this task it scored hit@5 0.991 in Yoruba and 1.000 in French, the published values, and centring changes almost nothing: 0.997 in Yoruba, with French hit@1 lowered from 0.994 to 0.976. % source: 6.4
+
+\input{apptab/official_rank}
+
+\subsection{Prospective predictions of the reading test}
+\label{app:diagnosis}
+
+Table~\ref{tab:predfull} gives every prospective prediction with its date; the layer-wise evidence for the reading defect is in Table~\ref{tab:layers}.
+
+
+\paragraph{Other families at intermediate depths.}
+Two thirds of the way through its language model, LCO-3B scores 0.67 on well-resourced and 0.28 on African languages, and 1.00 and 0.90 at the final vector; Gemma scores 0.94 and 0.87, then 1.00 and 1.00. % source: results_jina_layers_20261114/REPORT.md (addition)
+
+\begin{table}[H]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  % source: 5.2 (results_new_models_20261114/REPORT.md, prediction_*.json, result_*.json); LCO-3B retrieval: 6.7
+  \begin{tabular}{@{}lcclllcccc@{}}
+    \toprule
+    & \multicolumn{2}{c}{Reading test} & & Prediction & & \multicolumn{2}{c}{\atot{} R@1, W-R / Afr.} & \ttoa{} R@1, Afr. & Gap \\
+    \cmidrule(lr){2-3}\cmidrule(lr){7-8}
+    Model & W-R & Afr. & Class & written & Held & raw & centred & raw \ra{} centred & removed \\
+    \midrule
+    \multicolumn{10}{@{}l}{\emph{Used to set the rule}} \\
+    EmbeddingGemma 2 & 1.00 & 1.00 & shift & -- & -- & -- & -- & -- & n/a \\
+    LCO-3B & 1.00 & 0.90 & shift & -- & -- & 1.000 / 0.536 & 1.000 / 0.770 & 0.495 \ra{} 0.730 & 50\% \\
+    Jina nano & 0.96 & 0.36 & reading & -- & -- & -- & -- & -- & 33\% \\
+    \midrule
+    \multicolumn{10}{@{}l}{\emph{Class and prediction written by the script before it measured retrieval (dates of November 2026)}} \\
+    e5-omni-3B & 0.84 & 0.34 & reading & 14, 11:33 & yes & 0.752 / 0.023 & 0.998 / 0.479 & 0.086 \ra{} 0.586 & 29\% \\
+    BidirLM-Omni 2.5B & 1.00 & 0.56 & reading & 17, 12:53 & yes & 0.989 / 0.254 & 0.998 / 0.557 & 0.434 \ra{} 0.580 & 40\% \\
+    LCO-7B & 1.00 & 0.86 & shift & 18, 11:01 & \textbf{no} & 1.000 / 0.504 & 1.000 / 0.641 & 0.470 \ra{} 0.602 & 28\% \\
+    e5-omni-7B & 0.90 & 0.46 & reading & 18, 11:27 & yes & 0.979 / 0.182 & 0.998 / 0.511 & 0.200 \ra{} 0.593 & 39\% \\
+    \midrule
+    \multicolumn{10}{@{}l}{\emph{Out of scope, not counted}} \\
+    Nemotron-3B (NVIDIA) & 0.33 & 0.43 & reading & 14, 11:35 & -- & 0.375 / 0.041 & 0.459 / 0.234 & 0.062 \ra{} 0.257 & 33\% \\
+    \bottomrule
+  \end{tabular}
+  \caption{The reading test and the prospective predictions. Protocol: four well-resourced (W-R) and four African (Afr.) languages of FLEURS; reading test on 50 sentences; retrieval on 140 clips per language, means on 50 other clips and texts. ``Gap removed'': share of the \atot{} gap between the two groups removed by centring both sides; Gemma has almost no gap on FLEURS; for Jina nano the share is computed with centring on 140 candidates, and the retrieval figures of LCO-3B come from the experiment of its repair (Appendix~\ref{app:readingrepair}). The three models of the first block were examined before the rule was fixed. Reading scores of LCO-7B and e5-omni-7B to three decimals: 0.865 and 0.455.}
+  \label{tab:predfull}
+\end{table}
+
+\paragraph{The rule, as written.}
+A reading score on African languages of at most 0.60 gives the class ``reading'' and the prediction ``centring removes less than 45\% of the gap''; a score of at least 0.85 gives ``shift'' and ``at least 45\%''; in between the class is ``mixed'' and no prediction is made. % source: 5.2
+On 17 November, before any further model was encoded, we added: a reading score below 0.80 on well-resourced languages means ``out of scope'', with no prediction. % source: 5.2
+
+\paragraph{Score.}
+Three predictions held (e5-omni-3B, BidirLM-Omni, e5-omni-7B, all ``reading'') and one failed (LCO-7B, ``shift''). % source: 5.2
+The margins of BidirLM-Omni are narrow: 0.56 for a threshold of 0.60, and 40\% for a threshold of 45\%. % source: 5.2
+The NVIDIA model was formally verified under the first version of the rule and is not counted: it retrieves the same French sentence from another voice in only about 40\% of cases. % source: 5.2
+In the two families tested at two sizes the class holds (e5-omni: reading at 3B and 7B; LCO: shift at 3B and 7B), but for LCO the share removed drops from 50\% to 28\%. % source: 5.2
+
+\subsection{The repair on the official FLEURS task}
+\label{app:maeb}
+
+The task is \texttt{FleursT2ARetrieval} of MAEB(beta) in \texttt{mteb} 2.23.0: a text query retrieves its recording among all test sentences of the language; data and scoring are those of \texttt{mteb}, encoding uses our own adapter, and means for centring come from the validation split of the same language (Tables~\ref{tab:maeball} and~\ref{tab:perlangfleurs}). % source: 6.4
+
+\input{apptab/maeb_all}
+
+\paragraph{By language.}
+Languages that gain more than 0.01 in hit@5: 97; equal within 0.01: 4; losing more than 0.01: 0. % source: 6.4
+The 33 languages below 0.50 in the published score rise from 0.367 to 0.689, and to 0.729 with centring. % source: 6.4
+After the repair, 32 languages remain below 0.80; the lowest are Burmese 0.18, Khmer 0.32, Mongolian 0.42, Persian 0.43, Hungarian 0.46, Hebrew 0.47, Greek 0.48, Lao 0.49, Tamil 0.53 and Armenian 0.59. % source: 6.4
+Centring on top of the repair lowers hit@5 by more than 0.01 in three languages: Danish ($-0.014$), Greek ($-0.012$) and Lithuanian ($-0.026$). % source: 6.4
+Three seeds over the 101 languages give 0.839, 0.838 and 0.838, with 97 languages gaining and none losing in each. % source: 6.4 (all_languages_seeds_result.json)
+Two reservations apply: a comparison with the published score, computed with another version of \texttt{mteb} and the official wrapper; and a repair trained on FLEURS-train Wolof, Wolof being one of the 102 languages. % source: 6.4
+
+\input{apptab/perlang_fleurs}
+
+\subsection{The repair on the other models}
+\label{app:readingrepair}
+
+The recipe moves e5-omni-3B and BidirLM-Omni out of the reading class, and raises the official task for the first but not for the second (Table~\ref{tab:readingshort}). % source: 6.7b
+Same ten minutes of Wolof, same 120 steps, no tuning, one seed per model. % source: 6.7b
+For BidirLM-Omni the trained parameters are its two audio projection layers, the last four of its 24 audio-tower layers and the final layer norm; for Jina small, the audio projector of its retrieval task and layers 28 to 31 of its audio tower. % source: 6.7b
+On BidirLM-Omni the repair adds 0.291 from audio to text and 0.046 from text to audio, the direction of the official task; with centring, four of nine African languages rise on that task. % source: 6.7b
+We did not investigate the cause. % source: 6.7b
+Jina small rises from 0.345 to 0.762 on nine African languages, a gain of 0.417 \ci{0.392}{0.440}, and all nine gain ; on the reading test its African languages go from 0.505 to 0.975, so it too leaves the reading class. % source: 6.7b (reading test on Jina small, 2026-12-02)
+Over the 101 languages of the official task, the repaired e5-omni-3B scores 0.638 against 0.544 published, and 0.907 with centring. % source: 6.7b (e5-omni-3B repaired, all languages), results_repair_reading_models_20261128/REPORT.md
+Without centring, 72 languages gain more than 0.01 and 24 lose, all 24 outside Africa and the largest by 0.24 (Nepali); the 21 African languages all gain. % source: 6.7b, results_repair_reading_models_20261128/maeb_all_languages.json
+With centring, 97 languages are above their published score and none is below, and 16 remain under 0.80, against 73 as published. % source: 6.7b
+Table~\ref{tab:fourcells} separates the two corrections on all languages: centring alone gives 0.829, and the repair adds 0.079 to it, with 72 languages up and none down. % source: 6.7b (four cells on all languages)
+Our loading of the unrepaired model reproduces its published score (0.124 against 0.126 on the nine African languages). % source: 6.7b
+For LCO-3B, which has no reading defect, centring alone on all 101 languages raises the unrepaired model from 0.798 to 0.872, and its 21 African languages from 0.617 to 0.843; the repair alone gives 0.844, and both 0.891. % source: 6.7b (four cells on all languages)
+With both corrections the 21 African languages end at 0.889 for e5-omni-3B and 0.888 for LCO-3B. % source: 6.7b
+The unrepaired e5-omni-3B and the repaired LCO-3B were run on a second machine (NVIDIA GB10); the unrepaired LCO-3B, run on both, agrees within 0.002 on the mean. % source: results_machine2_20261201/REPORT.md
+The version we use (2605) is above the published score of the older version on 77 languages and below it on none (0.798 against 0.712). % source: 6.7b
+e5-omni-7B was not run. % source: 6.7b
+
+\paragraph{LCO-3B.}
+The recipe of Jina nano was applied to LCO-3B with no tuning: the audio projector, the last four layers of the audio tower and its final layer norm, the same ten minutes of FLEURS-train Wolof, 120 steps, batch 24 with gradient caching, 21 minutes. % source: 6.7
+On four African languages it never heard, three seeds give 0.738, 0.727 and 0.734 against 0.536 without repair, and well-resourced languages stay at 1.000; on the official task the three seeds give 0.672, 0.674 and 0.672 hit@5 on the nine African languages, against 0.539. % source: 6.7
+
+\paragraph{The text of BidirLM-Omni.}
+We tested whether the repair of BidirLM-Omni is limited by its text in African languages: a sentence written in Hausa, Yoruba, Igbo or Luganda retrieves its French translation among about 120, text against text. % source: 6.7c
+BidirLM-Omni scores 0.536, ahead of LCO-3B (0.501) and e5-omni-3B (0.476), the model the repair helps most; the rule written in advance rejects the hypothesis. % source: 6.7c
+Every model aligns the text of these languages poorly with its translation (0.48 to 0.62) and perfectly between well-resourced languages. % source: 6.7c
+The cause of the exception remains unknown. % source: 6.7c
+
+\input{apptab/reading_short}
+\input{apptab/four_cells}
+
+\subsection{Audio to text on the official FLEURS data}
+\label{app:a2t}
+
+The official task only ranks recordings for a text. % source: 6.9
+We keep its data, its 101 languages and the vectors of its own pipeline, and reverse the ranking: each recording ranks the distinct sentence texts of its language, about 340 per language, with one right answer (Table~\ref{tab:a2tofficial}). % source: 6.9
+The same vectors serve both directions, so a difference between directions comes from the direction, not from a new encoding; the two directions are not the same test, since text to audio has about 2.4 right recordings among about 830. % source: 6.9
+No prediction was written before this computation. % source: sources/results_a2t_official_20261202/REPORT.md
+Every vector was encoded on one machine; cells marked \pend{} were still being encoded when this version was written. % source: 6.9
+For Jina nano every one of the 21 African languages rises, from 0.27 to 0.85 in Nyanja, 0.31 to 0.84 in Yoruba and 0.38 to 0.71 in Amharic, the smallest gain; over the 101 languages 95 rise by more than 0.01 and none falls. % source: 6.9
+The repaired e5-omni-3B, which loses 24 languages from text to audio without centring, scores 0.905 from audio to text. % source: 6.9, sources/results_a2t_official_20261202/REPORT.md
+
+\begin{table}[H]
+  \centering\small
+  \setlength{\tabcolsep}{5pt}
+  % source: 6.9 (results_a2t_official_20261202/result.json)
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    & \multicolumn{2}{c}{African (21)} & \multicolumn{2}{c}{All 101, raw} & \multicolumn{2}{c}{All 101, centred} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+    Model & released & repaired & released & repaired & released & repaired \\
+    \midrule
+    EmbeddingGemma 2 (0.58B) & 0.972 & -- & 0.962 & -- & 0.987 & -- \\
+    Jina nano (0.85B) & 0.471 & 0.904 & 0.577 & 0.847 & 0.745 & 0.882 \\
+    e5-omni-3B (4.0B) & \pend & 0.885 & \pend & 0.905 & \pend & 0.923 \\
+    LCO-3B (4.0B) & 0.718 & \pend & 0.826 & \pend & 0.898 & \pend \\
+    BidirLM-Omni (2.0B) & \pend & \pend & \pend & \pend & \pend & \pend \\
+    \bottomrule
+  \end{tabular}
+  \caption{Official FLEURS data, each recording ranks the texts of its language (\atot{} hit@5). ``Repaired'': ten minutes of FLEURS Wolof, one seed; Wolof is one of the 21 African languages.}
+  \label{tab:a2tofficial}
+\end{table}
+
+\subsection{Centring, spontaneous speech and other audio tasks}
+\label{app:corrections}
+
+Centring both sides improves African languages in every model; centring the audio side alone does not help text-to-audio retrieval (Table~\ref{tab:centringt2a}). % source: 6.1
+A correction for hubs, CSLS \citep{conneau2018word,radovanovic2010hubs}, adds at most 0.02 once both sides are centred. % source: 6.1
+
+\input{apptab/centring_t2a}
+
+\paragraph{WAXAL, every repaired family.}
+
+The three-seed Jina nano and one seed of e5-omni-3B, LCO-3B and BidirLM-Omni were each repaired on the same 44 FLEURS Wolof clips; Wolof is not one of the 19 test languages and no WAXAL clip was used in training (Table~\ref{tab:fix}). % source: 6.9, 6.2
+The five predictions written before encoding held. % source: 6.9
+For e5-omni-3B, LCO-3B and BidirLM-Omni, all 19 languages gain without centring. % source: 6.9
+With centring, the repair adds 0.19 for e5-omni-3B, 0.13 for BidirLM-Omni and 0.33 for Jina nano, and 0.05 for LCO-3B, on which two languages fall. % source: 6.9
+For e5-omni-3B the text-to-audio direction barely moves, from 0.097 to 0.080: the repair acts on the audio-to-text direction. % source: 6.9
+For Gemma, a repair tried on WAXAL among 50 candidates gave 0.81 to 0.89, while centring alone gave 0.92, and the two did not add up: for this model the useful correction is centring. % source: 6.9 (sources/results_gemma_repair_waxal_20261113, results_eg2_repair_20261109)
+\paragraph{Other audio tasks.}
+
+The repair costs 0.027 on environmental sounds and nothing on English speech (Table~\ref{tab:noharm}).
+
+\input{apptab/noharm}
+
+
+\section{Predictions That Were Wrong}
+\label{app:predictions}
+
+Each result folder of the released code holds the predictions written before the test and a report that marks each of them as met or wrong; this appendix lists the wrong ones that concern this paper.
+
+\begin{itemize}
+  \setlength{\itemsep}{1pt}
+  \item Gemma would have 3 to 8 weak languages on WAXAL: it has 13. Gemma would be above 0.90 in Amharic, Shona, Lingala, Luganda and Oromo: it is between 0.54 and 0.87. % source: results_lco_and_gemma_weak_20261113/REPORT.md
+  \item LCO-3B would score 0.10 to 0.40 on African languages of FLEURS: 0.495. % source: results_lco_and_gemma_weak_20261113/REPORT.md
+  \item Centring would add 0.05 to 0.15 to Gemma on WAXAL: it adds 0.20 from audio to text. % source: results_labelfree_both_ways_20261113/REPORT.md
+  \item The content would be readable from mean-pooled tower frames at 0.5 to 0.9: it is 0.2 to 0.3 for every language. % source: results_jina_layers_20261114/REPORT.md
+  \item The two new models built on the base of LCO-3B would be ``shift'': e5-omni-3B is ``reading'' and the other is out of scope. % source: results_new_models_20261114/REPORT.md
+  \item LCO-7B, classified ``shift'', would have at least 45\% of its gap removed by centring: 28\%. % source: 5.2
+  \item The repaired Jina nano would score 0.85 to 0.98 on the official task in Yoruba: 0.812. Its mean over all languages would be 0.84 to 0.92: 0.839. % source: results_maeb_20261117/REPORT.md
+  \item Centring would add 0.15 to 0.45 to e5-omni-3B on the official task: it adds 0.52. The shares of the gap removed would follow the order of the diagnosis: they do at rank 1 and not on hit@5. % source: results_maeb_20261117/REPORT.md
+  \item On Common Voice the repaired model would score 0.90 to 0.96, a gain of 0.08 to 0.14: it scores 0.858, a gain of 0.038. % source: results_maeb_20261117/REPORT.md
+  \item Ten minutes of Shona would give 0.62 to 0.76 on the nine African languages: 0.762. % source: results_other_language_20261128/REPORT.md
+  \item The repaired LCO-3B with centring would reach 0.90 to 0.97 over 101 languages: 0.891. % source: results_machine2_20261201/REPORT.md
+  \item The repaired e5-omni-3B would lose on at most 3 of 101 languages of the official task: without centring it loses on 24 (none with centring). % source: results_repair_reading_models_20261128/REPORT.md
+  \item Ten minutes of Persian would do better than ten minutes of English: 0.474 against 0.481. Ten minutes of Luxembourgish would give 0.45 to 0.60: 0.638. % source: results_other_language_20261128/REPORT.md
+  \item The repair would add at least 0.10 to centred BidirLM-Omni on four African languages, and at least 0.05 on the official task: it adds 0.077 and 0.015. % source: results_repair_reading_models_20261128/REPORT.md
+  \item English speech tasks would move by at most 0.03: spoken question answering gains 0.20. % source: results_maeb_20261117/REPORT.md
+\end{itemize}

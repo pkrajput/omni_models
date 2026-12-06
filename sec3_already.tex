@@ -1,0 +1,95 @@
+% RQ1. Sources retained in the original tables and the pre-revision snapshot.
+\section{RQ1. Where does retrieval fail?}
+\label{sec:already}
+
+The failures have two forms.
+Some models lose sentence identity in their final audio vectors.
+Others keep it but rank the matching text poorly.
+Tables~\ref{tab:gap} and~\ref{tab:layers} separate these behaviours and trace one of them inside Jina nano.
+
+\begin{table}[t]
+  \centering\small
+  \setlength{\tabcolsep}{3.4pt}
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    & & \multicolumn{2}{c}{\atot{} R@1} & \multicolumn{2}{c}{Reading test} \\
+    \cmidrule(lr){3-4}\cmidrule(lr){5-6}
+    Model & Size & W-R & Afr. & W-R & Afr. \\
+    \midrule
+    \multicolumn{6}{@{}l}{\emph{14 W-R and 9 African languages, 200 candidates}} \\
+    EmbeddingGemma 2 & 0.58B & 0.958 & 0.931 & 1.00 & 1.00 \\
+    Jina nano        & 0.85B & 0.785 & \textbf{0.183} & 0.96 & \textbf{0.36} \\
+    Jina small       & 1.26B & 0.834 & \textbf{0.345} & 0.97 & \textbf{0.51} \\
+    LCO-3B           & 4.0B  & 0.995 & \textbf{0.495} & 1.00 & 0.90 \\
+    \midrule
+    \multicolumn{6}{@{}l}{\emph{4 W-R and 4 African languages, 140 candidates}} \\
+    BidirLM-Omni     & 2.0B  & 0.989 & \textbf{0.254} & 1.00 & \textbf{0.56} \\
+    e5-omni-3B       & 4.0B  & 0.752 & \textbf{0.023} & 0.84 & \textbf{0.34} \\
+    e5-omni-7B       & 8.3B  & 0.979 & \textbf{0.182} & 0.90 & \textbf{0.46} \\
+    LCO-7B           & 8.3B  & 1.000 & \textbf{0.504} & 1.00 & 0.86 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Released models on FLEURS. Retrieval matches speech to its transcript. The reading test matches the same sentence across speakers, with no text, among 50 candidates in four languages per group. W-R denotes well-resourced languages and Afr. denotes African languages. Bold marks scores below 0.60. The two retrieval blocks use different language sets and candidate pools.}
+  \label{tab:gap}
+\end{table}
+
+\paragraph{Read-speech averages hide language gaps.}
+Four families retrieve African-language transcripts much less reliably than well-resourced ones under the same protocol (Table~\ref{tab:gap}).
+For example, Jina nano falls from 0.785 to 0.183 R@1, a gap of 0.60 \ci{0.46}{0.73} over languages. % source: original sec3_already, 4.1
+The larger LCO and e5 models retain large gaps, so model size alone does not resolve them.
+The pattern also appears in corpora outside FLEURS (Appendix~\ref{app:outside}).
+Gemma is the exception on read speech, with high scores in both language groups.
+
+\paragraph{Spontaneous speech exposes a further weakness.}
+Gemma's success on FLEURS does not carry over to WAXAL.
+Its audio-to-text R@1 is 0.709 on the matched correction protocol, and several languages remain far below its average (Table~\ref{tab:gemmawaxal}). % source: original sec3_already, 6.2
+Comparisons within languages present in both corpora also show a drop (Appendix~\ref{app:waxal}).
+This is not a direct subtraction from the leaderboard score, which uses a different metric, retrieval direction and candidate pool.
+It is evidence that strong read-speech retrieval does not settle the spontaneous-speech problem.
+
+\paragraph{Sentence identity and text alignment can fail separately.}
+The reading test is weak on African languages for both Jina models, both e5 models and BidirLM-Omni (Table~\ref{tab:gap}).
+Poor transcript retrieval in these models is accompanied by weak matching between recordings of the same sentence.
+LCO retains sentence identity much better despite poor transcript retrieval.
+Gemma also succeeds on the reading test on FLEURS, yet benefits from centring on WAXAL (Section~\ref{sec:centring}).
+We call weak sentence matching a \emph{reading defect} and poor speech-text alignment despite strong sentence matching an \emph{output-space shift}.
+These are useful diagnostic patterns, and a model can show both.
+
+\begin{table}[t]
+  \centering\small
+  \setlength{\tabcolsep}{3pt}
+  % source: 5.1 (results_jina_layers_20261114/REPORT.md, section 1)
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    & \multicolumn{2}{c}{Released} & \multicolumn{2}{c}{Repaired} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    Stage & W-R & Afr. & W-R & Afr. \\
+    \midrule
+    Tower, layer 28 (mean) & 0.34 & 0.32 & 0.34 & 0.32 \\
+    Tower, layer 32 (mean) & 0.22 & 0.19 & 0.26 & 0.19 \\
+    Projector (mean) & 0.17 & 0.18 & 0.20 & 0.16 \\
+    LM, last token, layer 4 & 0.27 & 0.22 & 0.33 & 0.21 \\
+    LM, last token, layer 6 & 0.41 & 0.16 & 0.71 & 0.25 \\
+    LM, last token, layer 8 & 0.36 & 0.15 & 0.90 & 0.35 \\
+    LM, last token, layer 10 & 0.63 & 0.15 & 1.00 & 0.58 \\
+    LM, last token, layer 12 & 0.93 & 0.30 & 1.00 & 0.94 \\
+    Final vector & 0.96 & 0.36 & 1.00 & 0.98 \\
+    \bottomrule
+  \end{tabular}
+    \caption{Reading-test R@1 at successive stages of Jina nano, before and after tuning. Each language contributes 50 sentences, with four languages per group and one tuning seed. Mean pooling is a coarse encoder probe. Layers 1 to 28 are fixed and identical in both models.}
+  \label{tab:layers}
+\end{table}
+
+\paragraph{The layer-wise evidence points to Jina's audio interface.}
+In Jina nano, the coarse encoder probe gives similar scores for both language groups.
+The gap grows inside the language model, where sentence identity becomes easier to recover for well-resourced languages but remains weak for African languages (Table~\ref{tab:layers}).
+After interface tuning, the African reading-test score rises from 0.36 to 0.98, although the first 28 encoder layers and the whole language model are unchanged. % source: original tab:layers, 5.1
+This supports the view that the frozen layers already carry useful speech information which the original interface fails to make usable.
+Because tuning also changes the final encoder layers, it does not isolate the projector as the sole cause.
+
+\paragraph{The diagnosis has limits.}
+The reading test did not predict the size of the centring benefit for every model.
+A rule fixed on the first three models held for three later models and failed for LCO-7B (Appendix~\ref{app:diagnosis}). % source: 5.2
+We use the test to distinguish failure patterns, not as a guaranteed rule for choosing a correction.
+
+\rqanswer{Answer to RQ1}{African-speech retrieval can fail at the audio interface or in the final alignment with text. Jina nano provides direct evidence for an interface problem, while the cross-model reading tests reveal both patterns (Tables~\ref{tab:gap} and~\ref{tab:layers}). They do not prove that the projector alone explains every model's failure.}

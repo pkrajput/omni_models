@@ -1,0 +1,213 @@
+\begin{thebibliography}{26}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Ardila et~al.(2020)Ardila, Branson, Davis, Kohler, Meyer, Henretty,
+  Morais, Saunders, Tyers, and Weber}]{ardila2020common}
+Rosana Ardila, Megan Branson, Kelly Davis, Michael Kohler, Josh Meyer, Michael
+  Henretty, Reuben Morais, Lindsay Saunders, Francis Tyers, and Gregor Weber.
+  2020.
+\newblock Common voice: A massively-multilingual speech corpus.
+\newblock In \emph{Proceedings of the Twelfth Language Resources and Evaluation
+  Conference}, pages 4218--4222.
+
+\bibitem[{Boizard et~al.(2026)Boizard, Deschamps-Berger, Gisserot-Boukhlef,
+  Hudelot, and Colombo}]{boizard2026bidirlm}
+Nicolas Boizard, Th{\'e}o Deschamps-Berger, Hippolyte Gisserot-Boukhlef,
+  C{\'e}line Hudelot, and Pierre Colombo. 2026.
+\newblock \href {https://doi.org/10.48550/arXiv.2604.02045} {{BidirLM}: From
+  text to omnimodal bidirectional encoders by adapting and composing causal
+  {LLMs}}.
+\newblock \emph{Preprint}, arXiv:2604.02045.
+
+\bibitem[{Chen et~al.(2026)Chen, Gao, Timofte, Sakai, and Dou}]{chen2026e5omni}
+Haonan Chen, Sicheng Gao, Radu Timofte, Tetsuya Sakai, and Zhicheng Dou. 2026.
+\newblock \href {https://doi.org/10.18653/v1/2026.findings-acl.970} {e5-omni:
+  Explicit cross-modal alignment for omni-modal embeddings}.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  ACL 2026}, pages 19430--19443. Association for Computational Linguistics.
+
+\bibitem[{Conneau et~al.(2018)Conneau, Lample, Ranzato, Denoyer, and
+  J{\'e}gou}]{conneau2018word}
+Alexis Conneau, Guillaume Lample, Marc'Aurelio Ranzato, Ludovic Denoyer, and
+  Herv{\'e} J{\'e}gou. 2018.
+\newblock Word translation without parallel data.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Conneau et~al.(2023)Conneau, Ma, Khanuja, Zhang, Axelrod, Dalmia,
+  Riesa, Rivera, and Bapna}]{conneau2023fleurs}
+Alexis Conneau, Min Ma, Simran Khanuja, Yu~Zhang, Vera Axelrod, Siddharth
+  Dalmia, Jason Riesa, Clara Rivera, and Ankur Bapna. 2023.
+\newblock \href {https://doi.org/10.1109/SLT54892.2023.10023141} {{FLEURS}:
+  Few-shot learning evaluation of universal representations of speech}.
+\newblock In \emph{2022 IEEE Spoken Language Technology Workshop (SLT)}, pages
+  798--805.
+
+\bibitem[{Diack et~al.(2026)Diack, Nelson, MohamedKhair, Brempong, Venugopalan
+  et~al.}]{diack2026waxal}
+Abdoulaye Diack, Perry Nelson, MohamedElfatih MohamedKhair, Emmanuel~Asiedu
+  Brempong, Subhashini Venugopalan, et~al. 2026.
+\newblock \href {https://doi.org/10.48550/arXiv.2602.02734} {{WAXAL}: A
+  large-scale multilingual african language speech corpus}.
+\newblock \emph{Preprint}, arXiv:2602.02734.
+
+\bibitem[{Duquenne et~al.(2023)Duquenne, Schwenk, and
+  Sagot}]{duquenne2023sonar}
+Paul-Ambroise Duquenne, Holger Schwenk, and Beno{\^i}t Sagot. 2023.
+\newblock \href {https://arxiv.org/abs/2308.11466} {{SONAR}: Sentence-level
+  multimodal and language-agnostic representations}.
+\newblock \emph{Preprint}, arXiv:2308.11466.
+\newblock ArXiv:2308.11466.
+
+\bibitem[{El~Assadi et~al.(2026)El~Assadi, Chung, Xiao, Solomatin, Jha, Chand,
+  Singh, Wang, Khan, Nasser, Fong, He, Xiao, Munot, Shrivastava, Gazizov,
+  Muennighoff, and Enevoldsen}]{elassadi2026maeb}
+Adnan El~Assadi, Isaac Chung, Chenghao Xiao, Roman Solomatin, Animesh Jha,
+  Rahul Chand, Silky Singh, Kaitlyn Wang, Ali~Sartaz Khan, Marc~Moussa Nasser,
+  Sufen Fong, Pengfei He, Alan Xiao, Ayush~Sunil Munot, Aditya Shrivastava,
+  Artem Gazizov, Niklas Muennighoff, and Kenneth Enevoldsen. 2026.
+\newblock \href {https://doi.org/10.48550/arXiv.2602.16008} {{MAEB}: Massive
+  audio embedding benchmark}.
+\newblock \emph{Preprint}, arXiv:2602.16008.
+
+\bibitem[{Gauthier et~al.(2024)Gauthier, Ndiaye, and
+  Guiss{\'e}}]{gauthier2024kallaama}
+Elodie Gauthier, Aminata Ndiaye, and Abdoulaye Guiss{\'e}. 2024.
+\newblock Kallaama: A transcribed speech dataset about agriculture in the three
+  most widely spoken languages in {S}enegal.
+\newblock In \emph{Proceedings of the Fifth Workshop on Resources for African
+  Indigenous Languages @ LREC-COLING 2024}.
+
+\bibitem[{H{\"o}nicke et~al.(2026)H{\"o}nicke, G{\"u}nther, Koukounas, Akram,
+  Sturua, and Xiao}]{hoenicke2026jina}
+Florian H{\"o}nicke, Michael G{\"u}nther, Andreas Koukounas, Mohammad~Kalim
+  Akram, Saba Sturua, and Han Xiao. 2026.
+\newblock \href {https://doi.org/10.48550/arXiv.2605.08384}
+  {jina-embeddings-v5-omni: Geometry-preserving embeddings via locked aligned
+  towers}.
+\newblock \emph{Preprint}, arXiv:2605.08384.
+
+\bibitem[{Khurana et~al.(2022)Khurana, Laurent, and Glass}]{khurana2022samu}
+Sameer Khurana, Antoine Laurent, and James Glass. 2022.
+\newblock {SAMU-XLSR}: Semantically-aligned multimodal utterance-level
+  cross-lingual speech representation.
+\newblock \emph{IEEE Journal of Selected Topics in Signal Processing},
+  16(6):1493--1504.
+
+\bibitem[{Koehn(2004)}]{koehn2004statistical}
+Philipp Koehn. 2004.
+\newblock Statistical significance tests for machine translation evaluation.
+\newblock In \emph{Proceedings of the 2004 Conference on Empirical Methods in
+  Natural Language Processing}, pages 388--395.
+
+\bibitem[{Liang et~al.(2022)Liang, Zhang, Kwon, Yeung, and Zou}]{liang2022mind}
+Weixin Liang, Yuhui Zhang, Yongchan Kwon, Serena Yeung, and James Zou. 2022.
+\newblock Mind the gap: Understanding the modality gap in multi-modal
+  contrastive representation learning.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~35.
+
+\bibitem[{Liebl et~al.(2026)Liebl, Chambers, Kelley, and
+  Walther}]{liebl2026selection}
+J.~Elizabeth Liebl, Summer Chambers, Matthew~C. Kelley, and G{\'e}raldine
+  Walther. 2026.
+\newblock \href {https://doi.org/10.18653/v1/2026.computel-1.16} {Aspects of
+  selecting the right {ASR} training languages for under-resourced languages}.
+\newblock In \emph{Proceedings of the Ninth Workshop on the Use of
+  Computational Methods in the Study of Endangered Languages (ComputEL-9)},
+  pages 148--156. Association for Computational Linguistics.
+
+\bibitem[{Mitsumori et~al.(2025)Mitsumori, Kashiwagi, Tanaka, and
+  Morishima}]{mitsumori2025selection}
+Shunsuke Mitsumori, Sara Kashiwagi, Keitaro Tanaka, and Shigeo Morishima. 2025.
+\newblock \href {https://doi.org/10.21437/Interspeech.2025-1399} {Cross-lingual
+  data selection using clip-level acoustic similarity for enhancing
+  low-resource automatic speech recognition}.
+\newblock In \emph{Interspeech 2025}, pages 3314--3318.
+
+\bibitem[{Mu and Viswanath(2018)}]{mu2018allbutthetop}
+Jiaqi Mu and Pramod Viswanath. 2018.
+\newblock All-but-the-top: Simple and effective postprocessing for word
+  representations.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Muennighoff et~al.(2023)Muennighoff, Tazi, Magne, and
+  Reimers}]{muennighoff2023mteb}
+Niklas Muennighoff, Nouamane Tazi, Lo{\"i}c Magne, and Nils Reimers. 2023.
+\newblock {MTEB}: Massive text embedding benchmark.
+\newblock In \emph{Proceedings of the 17th Conference of the European Chapter
+  of the Association for Computational Linguistics}, pages 2014--2037.
+
+\bibitem[{{Omnilingual ASR Team}(2025)}]{omnilingual2025}
+{Omnilingual ASR Team}. 2025.
+\newblock \href {https://arxiv.org/abs/2511.09690} {Omnilingual {ASR}:
+  Open-source multilingual speech recognition for 1600+ languages}.
+\newblock \emph{Preprint}, arXiv:2511.09690.
+\newblock ArXiv:2511.09690.
+
+\bibitem[{Pratap et~al.(2024)Pratap, Tjandra, Shi, Tomasello, Babu, Kundu,
+  Elkahky, Ni, Vyas, Fazel-Zarandi, Baevski, Adi, Zhang, Hsu, Conneau, and
+  Auli}]{pratap2024mms}
+Vineel Pratap, Andros Tjandra, Bowen Shi, Paden Tomasello, Arun Babu, Sayani
+  Kundu, Ali Elkahky, Zhaoheng Ni, Apoorv Vyas, Maryam Fazel-Zarandi, Alexei
+  Baevski, Yossi Adi, Xiaohui Zhang, Wei-Ning Hsu, Alexis Conneau, and Michael
+  Auli. 2024.
+\newblock Scaling speech technology to 1,000+ languages.
+\newblock \emph{Journal of Machine Learning Research}, 25(97):1--52.
+
+\bibitem[{Radford et~al.(2021)Radford, Kim, Hallacy, Ramesh, Goh, Agarwal,
+  Sastry, Askell, Mishkin, Clark, Krueger, and Sutskever}]{radford2021clip}
+Alec Radford, Jong~Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh,
+  Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark,
+  Gretchen Krueger, and Ilya Sutskever. 2021.
+\newblock Learning transferable visual models from natural language
+  supervision.
+\newblock In \emph{Proceedings of the 38th International Conference on Machine
+  Learning}, pages 8748--8763.
+
+\bibitem[{Radford et~al.(2023)Radford, Kim, Xu, Brockman, McLeavey, and
+  Sutskever}]{radford2023whisper}
+Alec Radford, Jong~Wook Kim, Tao Xu, Greg Brockman, Christine McLeavey, and
+  Ilya Sutskever. 2023.
+\newblock Robust speech recognition via large-scale weak supervision.
+\newblock In \emph{Proceedings of the 40th International Conference on Machine
+  Learning}, pages 28492--28518.
+
+\bibitem[{Radovanovi{\'c} et~al.(2010)Radovanovi{\'c}, Nanopoulos, and
+  Ivanovi{\'c}}]{radovanovic2010hubs}
+Milo{\v{s}} Radovanovi{\'c}, Alexandros Nanopoulos, and Mirjana Ivanovi{\'c}.
+  2010.
+\newblock Hubs in space: Popular nearest neighbors in high-dimensional data.
+\newblock \emph{Journal of Machine Learning Research}, 11:2487--2531.
+
+\bibitem[{Reimers and Gurevych(2020)}]{reimers2020making}
+Nils Reimers and Iryna Gurevych. 2020.
+\newblock Making monolingual sentence embeddings multilingual using knowledge
+  distillation.
+\newblock In \emph{Proceedings of the 2020 Conference on Empirical Methods in
+  Natural Language Processing (EMNLP)}, pages 4512--4525.
+
+\bibitem[{Schechter~Vera et~al.(2026)Schechter~Vera, Dua, Andonov, Smoot, Russo
+  et~al.}]{schechtervera2026embeddinggemma2}
+Henrique Schechter~Vera, Sahil Dua, Jovan Andonov, Sara Smoot, Sebastian Russo,
+  et~al. 2026.
+\newblock \href {https://doi.org/10.48550/arXiv.2610.37364} {{EmbeddingGemma}
+  2: Unified and efficient multimodal representations}.
+\newblock \emph{Preprint}, arXiv:2610.37364.
+
+\bibitem[{van~den Oord et~al.(2018)van~den Oord, Li, and Vinyals}]{oord2018cpc}
+Aaron van~den Oord, Yazhe Li, and Oriol Vinyals. 2018.
+\newblock \href {https://arxiv.org/abs/1807.03748} {Representation learning
+  with contrastive predictive coding}.
+\newblock \emph{Preprint}, arXiv:1807.03748.
+\newblock ArXiv:1807.03748.
+
+\bibitem[{Xiao et~al.(2025)Xiao, Chan, Zhang, Xu, Aljunied, and
+  Rong}]{xiao2025lco}
+Chenghao Xiao, Hou~Pong Chan, Hao Zhang, Weiwen Xu, Mahani Aljunied, and
+  Yu~Rong. 2025.
+\newblock \href {https://doi.org/10.48550/arXiv.2510.11693} {Scaling
+  language-centric omnimodal representation learning}.
+\newblock In \emph{Advances in Neural Information Processing Systems}.
+\newblock ArXiv:2510.11693.
+
+\end{thebibliography}

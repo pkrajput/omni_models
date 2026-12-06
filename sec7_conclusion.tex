@@ -1,0 +1,11 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+Omni embedding models make spoken search possible without an explicit transcription pipeline, but their read-speech averages can hide failures in African languages and spontaneous speech.
+Our results identify two partly separate problems, weak use of speech information at the audio interface and poor alignment of the final speech and text vectors.
+Small corrections at these stages recover much of the lost retrieval performance.
+Audio-interface tuning transfers beyond its source language and beyond read speech, while unlabelled centring helps models that already preserve sentence identity.
+Several African tuning sources give similar gains, although their advantage over the other tested sources remains unexplained.
+The gains are broad, but some languages and tasks regress.
+For an existing model, the first step should be to locate the failure and test whether a small correction can recover what the model already holds.
+That decision should rest on spontaneous speech and per-language evidence, as well as the benchmark average.

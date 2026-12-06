@@ -1,0 +1,29 @@
+% Limitations (not counted in the 8 pages). Sources: RESULTS_FOR_WRITING.md, sections 6.3b, 6.4, 6.6, 6.7b, 6.8, 8, 8b, 9.
+
+\section*{Limitations}
+\label{sec:limitations}
+
+\paragraph{Where the evidence comes from.}
+The layer-wise evidence for an audio-interface failure comes from one model, Jina nano, on eight languages, 50 sentences and one seed of the repair; mean pooling is a coarse probe of the audio tower.
+The repair updates the last four encoder layers as well as the projector, so it cannot identify the projector as the sole cause. % source: 5.1, tab:layers
+All test corpora are public, so we interpret differences for one model rather than levels; between the leaderboard and spontaneous speech, exposure and domain shift cannot be separated, and Gemma may have seen WAXAL. % source: 8b, 6.9
+WAXAL covers African languages only, and the only well-resourced spontaneous corpus we ran with our protocol is French. % source: 4.3b
+
+\paragraph{The source of the ten minutes.}
+Four African source languages give similar gains in this experiment. English and four other non-African sources give smaller gains. We did not isolate whether this difference comes from linguistic properties, recording conditions or the sampled clips. % source: 6.3b
+The source side of our claim is therefore one African language, not any LRL. % source: 8
+The source-language test and the shuffled-transcript control use one model and one seed per row; the Shona repair was run on the official task with one seed. % source: 6.3b, 9
+
+\paragraph{The repair.}
+It was applied to five models, Jina nano and LCO-3B with three seeds and Jina small, e5-omni-3B and BidirLM-Omni with one; e5-omni-7B was not run. % source: 9, 6.7b
+On BidirLM-Omni it raises audio-to-text retrieval but adds 0.015 on the official text-to-audio task, for a reason we did not find. % source: 6.7b, 6.7c
+On e5-omni-3B, without centring, it lowers 24 of 101 languages on the official task. % source: 6.7b
+Part of the gain on FLEURS is adaptation to FLEURS, since the gain on Common Voice is about five times smaller and English gives about half the gain on FLEURS. % source: 6.6, 6.9
+After the repair 32 of 101 languages remain below 0.80 for Jina nano, and the leading model remains far above on the official tasks. % source: 6.4, 4.4
+The repair costs 0.027 on environmental sounds; its gain of 0.20 on English spoken question answering comes from a single run and was not predicted. % source: 6.8
+In an earlier analysis of retrieval by meaning, part of the gain in African languages rode on names and numbers. % source: 6.3 (controls)
+
+\paragraph{Centring and the reading test.}
+Centring is a known operation, needs unlabelled data of the target language and kind of speech, and must be declared as adaptation on a leaderboard. % source: 8, 6.4
+The reading test held three of four prospective predictions, all three in one class; its thresholds were set on three models and do not separate the two defects on every measure. % source: 5.2, 6.4
+Audio-to-text ranking on the official data was computed without a prior prediction, and several of its cells were still being computed when this version was written (Appendix~\ref{app:a2t}). % source: 6.9
