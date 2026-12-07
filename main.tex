@@ -15,6 +15,9 @@
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{float}
+% Keep floats after their source position and inside their results section.
+\usepackage{flafter}
+\usepackage{placeins}
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{xcolor}
@@ -52,9 +55,13 @@
 \input{front}
 \input{sec2_setup}
 \input{sec3_already}
+\FloatBarrier
 \input{sec4_repair}
+\FloatBarrier
 \input{sec5_transfer}
+\FloatBarrier
 \input{sec6_sources}
+\FloatBarrier
 \input{sec7_discussion}
 \input{sec6_related}
 \input{sec7_conclusion}
