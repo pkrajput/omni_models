@@ -1,0 +1,18 @@
+\begin{table}[H]
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}p{5cm}p{10.3cm}@{}}
+    \toprule
+Check & Recorded outcome \\
+    \midrule
+Wolof training sentences vs. FLEURS tests & No shared sentence identifiers across 32 languages and 11,123 test identifiers. \\
+Wolof training sentences vs. official-task data & No shared identifiers in Wolof, Yoruba, French or Swahili. No identical Wolof test text. \\
+Centring data & Validation data disjoint from the training and test samples. \\
+WAXAL transfer training & No WAXAL clips in the FLEURS-trained repairs of Table~\ref{tab:fix}. \\
+Alternative source languages & FLEURS training sentences selected with the same rule as Wolof. Test sentences excluded. \\
+Earlier out-of-corpus pilot & Kallaama and WAXAL Wolof training gave FLEURS R@1 of 0.729, compared with 0.725 for the FLEURS-trained repair. \\
+    \bottomrule
+  \end{tabular}
+  \caption{Checks on the paired data used for repair. FLEURS shares sentence identifiers across languages. These checks do not determine what the base models saw during pretraining.}
+  \label{tab:overlapchecks}
+\end{table}

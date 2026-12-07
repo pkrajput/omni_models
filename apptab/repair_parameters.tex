@@ -1,0 +1,16 @@
+\begin{table}[H]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}p{3.2cm}p{12.1cm}@{}}
+    \toprule
+Model & Updated audio parameters \\
+    \midrule
+Jina nano & Projector and final four audio-encoder layers. \\
+Jina small & Retrieval-task projector and audio-encoder layers 28 to 31. \\
+BidirLM-Omni & Two projection layers, final four of 24 audio-encoder layers, and final layer norm. \\
+LCO-3B & Projector, final four audio-encoder layers, and final layer norm. Batch size 24 with gradient caching. Recorded run time 21 minutes. \\
+    \bottomrule
+  \end{tabular}
+  \caption{Architecture-specific parameter sets recorded in the experiment notes. The shared recipe uses ten minutes of FLEURS Wolof and 120 steps, with no model-specific hyperparameter search. The language model and text path stay fixed.}
+  \label{tab:repairparameters}
+\end{table}

@@ -1,0 +1,15 @@
+\begin{table}[H]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{4pt}
+  % source: 8b
+  \begin{tabular}{@{}p{3.8cm}p{3.0cm}p{4.0cm}p{4.2cm}@{}}
+    \toprule
+    Test data & Could the base models have seen it? & What we claim on it & What the comparison controls \\
+    \midrule
+    FLEURS, official FLEURS and Common Voice tasks, outside-FLEURS corpora & Yes, all public & differences for one model on the same data: repaired $-$ not repaired, centred $-$ raw & the same base model and test set are used in each pair; unknown pretraining exposure may still affect the size of the gain and its transfer \\
+    WAXAL & Yes; Gemma and WAXAL both come from Google & the same differences; the level of Gemma only as motivation & the same paired comparison; exposure may still inflate absolute scores and affect transfer \\
+    \bottomrule
+  \end{tabular}
+  \caption{What each test set protects against.}
+  \label{tab:contamination}
+\end{table}

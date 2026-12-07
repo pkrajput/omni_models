@@ -1,0 +1,16 @@
+\begin{table}[H]
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}p{5.3cm}p{2.4cm}p{7.6cm}@{}}
+    \toprule
+Condition & Class & Prediction for centring \\
+    \midrule
+African reading score $\leq 0.60$ & Reading & Less than 45\% of the audio-to-text language gap removed. \\
+African reading score $\geq 0.85$ & Shift & At least 45\% of the audio-to-text language gap removed. \\
+African reading score between 0.60 and 0.85 & Mixed & No prediction. \\
+Well-resourced reading score $<0.80$ & Out of scope & No prediction under the rule added on 17 November 2026. \\
+    \bottomrule
+  \end{tabular}
+  \caption{Diagnostic thresholds recorded before the prospective comparisons. The out-of-scope rule was added after the initial NVIDIA test, which is excluded from the prediction count.}
+  \label{tab:diagnosticrule}
+\end{table}

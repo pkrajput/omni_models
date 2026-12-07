@@ -1,17 +1,14 @@
-% refs.bib -- only works identified with confidence. Entries marked VERIFY should be
-% checked against the publisher page before submission. Model papers of 2026
-% (EmbeddingGemma 2, Jina v5 omni, LCO-Embedding, e5-omni, BidirLM-Omni, Nemotron omni,
-% MAEB, WAXAL, Kunkado, ESLO2) are NOT here: they are \todocite{} placeholders in main.tex.
+% Bibliography. Verified identifiers and completion notes are in citation-audit.tsv.
 
-% VERIFY: first names of the authors (only surnames were available in the project files);
-% arXiv page says "Preprint, under review" (v2, 20 April 2026): do not add a venue.
 @misc{sy2026matryoshka,
   title         = {Cross-lingual Matryoshka Representation Learning across Speech and Text},
-  author        = {Sy and Doucour{\'e} and Cerisara and Illina},
+  author = {Sy, Yaya and Doucour{\'e}, Dioula and Cerisara, Christophe and Illina, Irina},
   year          = {2026},
   eprint        = {2602.19991},
   archivePrefix = {arXiv},
-  note          = {arXiv:2602.19991}
+  note = {Preprint},
+  doi = {10.48550/arXiv.2602.19991},
+  url = {https://arxiv.org/abs/2602.19991}
 }
 
 @inproceedings{conneau2023fleurs,
@@ -20,7 +17,8 @@
   booktitle = {2022 IEEE Spoken Language Technology Workshop (SLT)},
   pages     = {798--805},
   doi       = {10.1109/SLT54892.2023.10023141},
-  year      = {2023}
+  year      = {2023},
+  url = {https://doi.org/10.1109/SLT54892.2023.10023141}
 }
 
 @misc{nllb2022,
@@ -29,7 +27,9 @@
   year          = {2022},
   eprint        = {2207.04672},
   archivePrefix = {arXiv},
-  note          = {arXiv:2207.04672}
+  note = {Preprint},
+  url = {https://arxiv.org/abs/2207.04672},
+  doi = {10.48550/arXiv.2207.04672}
 }
 
 @inproceedings{muennighoff2023mteb,
@@ -37,7 +37,10 @@
   author    = {Muennighoff, Niklas and Tazi, Nouamane and Magne, Lo{\"i}c and Reimers, Nils},
   booktitle = {Proceedings of the 17th Conference of the European Chapter of the Association for Computational Linguistics},
   pages     = {2014--2037},
-  year      = {2023}
+  year      = {2023},
+  publisher = {Association for Computational Linguistics},
+  url = {https://aclanthology.org/2023.eacl-main.148/},
+  doi = {10.18653/v1/2023.eacl-main.148}
 }
 
 @inproceedings{radford2023whisper,
@@ -45,7 +48,11 @@
   author    = {Radford, Alec and Kim, Jong Wook and Xu, Tao and Brockman, Greg and McLeavey, Christine and Sutskever, Ilya},
   booktitle = {Proceedings of the 40th International Conference on Machine Learning},
   pages     = {28492--28518},
-  year      = {2023}
+  year      = {2023},
+  url = {https://proceedings.mlr.press/v202/radford23a.html},
+  publisher = {PMLR},
+  series = {Proceedings of Machine Learning Research},
+  volume = {202}
 }
 
 @inproceedings{liang2022mind,
@@ -58,22 +65,25 @@
   url       = {https://proceedings.neurips.cc/paper_files/paper/2022/hash/702f4db7543a7432431df588d57bc7c9-Abstract-Conference.html}
 }
 
-% VERIFY: arXiv identifier and author list.
 @misc{omnilingual2025,
   title         = {Omnilingual {ASR}: Open-Source Multilingual Speech Recognition for 1600+ Languages},
-  author        = {{Omnilingual ASR Team}},
+  author = {{Omnilingual ASR team} and Keren, Gil and Kozhevnikov, Artyom and Meng, Yen and Ropers, Christophe and Setzler, Matthew and Wang, Skyler and Adebara, Ife and Auli, Michael and Balioglu, Can and Chan, Kevin and Cheng, Chierh and Chuang, Joe and Droof, Caley and Duppenthaler, Mark and Duquenne, Paul-Ambroise and Erben, Alexander and Gao, Cynthia and Gonzalez, Gabriel Mejia and Lyu, Kehan and Miglani, Sagar and Pratap, Vineel and Sadagopan, Kaushik Ram and Saleem, Safiyyah and Turkatenko, Arina and Ventayol-Boada, Albert and Yong, Zheng-Xin and Chung, Yu-An and Maillard, Jean and Moritz, Rashel and Mourachko, Alexandre and Williamson, Mary and Yates, Shireen},
   year          = {2025},
   eprint        = {2511.09690},
   archivePrefix = {arXiv},
-  note          = {arXiv:2511.09690}
+  note = {Preprint},
+  url = {https://arxiv.org/abs/2511.09690},
+  doi = {10.48550/arXiv.2511.09690}
 }
 
-% VERIFY: page numbers.
 @inproceedings{gauthier2024kallaama,
   title     = {Kallaama: A Transcribed Speech Dataset about Agriculture in the Three Most Widely Spoken Languages in {S}enegal},
   author    = {Gauthier, Elodie and Ndiaye, Aminata and Guiss{\'e}, Abdoulaye},
   booktitle = {Proceedings of the Fifth Workshop on Resources for African Indigenous Languages @ LREC-COLING 2024},
-  year      = {2024}
+  year      = {2024},
+  pages = {10--19},
+  publisher = {ELRA and ICCL},
+  url = {https://aclanthology.org/2024.rail-1.2/}
 }
 
 @inproceedings{ardila2020common,
@@ -81,14 +91,18 @@
   author    = {Ardila, Rosana and Branson, Megan and Davis, Kelly and Kohler, Michael and Meyer, Josh and Henretty, Michael and Morais, Reuben and Saunders, Lindsay and Tyers, Francis and Weber, Gregor},
   booktitle = {Proceedings of the Twelfth Language Resources and Evaluation Conference},
   pages     = {4218--4222},
-  year      = {2020}
+  year      = {2020},
+  publisher = {European Language Resources Association},
+  url = {https://aclanthology.org/2020.lrec-1.520/}
 }
 
 @inproceedings{conneau2018word,
   title     = {Word Translation Without Parallel Data},
   author    = {Conneau, Alexis and Lample, Guillaume and Ranzato, Marc'Aurelio and Denoyer, Ludovic and J{\'e}gou, Herv{\'e}},
   booktitle = {International Conference on Learning Representations},
-  year      = {2018}
+  year      = {2018},
+  url = {https://arxiv.org/abs/1710.04087},
+  doi = {10.48550/arXiv.1710.04087}
 }
 
 @article{radovanovic2010hubs,
@@ -97,7 +111,9 @@
   journal = {Journal of Machine Learning Research},
   volume  = {11},
   pages   = {2487--2531},
-  year    = {2010}
+  year    = {2010},
+  url = {https://jmlr.org/papers/v11/radovanovic10a.html},
+  number = {86}
 }
 
 @misc{oord2018cpc,
@@ -106,7 +122,9 @@
   year          = {2018},
   eprint        = {1807.03748},
   archivePrefix = {arXiv},
-  note          = {arXiv:1807.03748}
+  note = {Preprint},
+  url = {https://arxiv.org/abs/1807.03748},
+  doi = {10.48550/arXiv.1807.03748}
 }
 
 @inproceedings{radford2021clip,
@@ -114,14 +132,19 @@
   author    = {Radford, Alec and Kim, Jong Wook and Hallacy, Chris and Ramesh, Aditya and Goh, Gabriel and Agarwal, Sandhini and Sastry, Girish and Askell, Amanda and Mishkin, Pamela and Clark, Jack and Krueger, Gretchen and Sutskever, Ilya},
   booktitle = {Proceedings of the 38th International Conference on Machine Learning},
   pages     = {8748--8763},
-  year      = {2021}
+  year      = {2021},
+  url = {https://proceedings.mlr.press/v139/radford21a.html},
+  publisher = {PMLR},
+  series = {Proceedings of Machine Learning Research},
+  volume = {139}
 }
 
 @inproceedings{mu2018allbutthetop,
   title     = {All-but-the-Top: Simple and Effective Postprocessing for Word Representations},
   author    = {Mu, Jiaqi and Viswanath, Pramod},
   booktitle = {International Conference on Learning Representations},
-  year      = {2018}
+  year      = {2018},
+  url = {https://openreview.net/forum?id=HkuGJ3kCb}
 }
 
 @misc{duquenne2023sonar,
@@ -130,7 +153,9 @@
   year          = {2023},
   eprint        = {2308.11466},
   archivePrefix = {arXiv},
-  note          = {arXiv:2308.11466}
+  note = {Preprint},
+  doi = {10.48550/arXiv.2308.11466},
+  url = {https://arxiv.org/abs/2308.11466}
 }
 
 @article{khurana2022samu,
@@ -140,7 +165,9 @@
   volume  = {16},
   number  = {6},
   pages   = {1493--1504},
-  year    = {2022}
+  year    = {2022},
+  doi = {10.1109/JSTSP.2022.3192714},
+  url = {https://doi.org/10.1109/JSTSP.2022.3192714}
 }
 
 @article{pratap2024mms,
@@ -150,7 +177,8 @@
   volume  = {25},
   number  = {97},
   pages   = {1--52},
-  year    = {2024}
+  year    = {2024},
+  url = {https://jmlr.org/papers/v25/23-1318.html}
 }
 
 @inproceedings{bentivogli2021cascade,
@@ -168,7 +196,10 @@
   author    = {Reimers, Nils and Gurevych, Iryna},
   booktitle = {Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
   pages     = {4512--4525},
-  year      = {2020}
+  year      = {2020},
+  publisher = {Association for Computational Linguistics},
+  url = {https://aclanthology.org/2020.emnlp-main.365/},
+  doi = {10.18653/v1/2020.emnlp-main.365}
 }
 
 @inproceedings{koehn2004statistical,
@@ -176,7 +207,9 @@
   author    = {Koehn, Philipp},
   booktitle = {Proceedings of the 2004 Conference on Empirical Methods in Natural Language Processing},
   pages     = {388--395},
-  year      = {2004}
+  year      = {2004},
+  publisher = {Association for Computational Linguistics},
+  url = {https://aclanthology.org/W04-3250/}
 }
 
 % ---- Added 3 December 2026; each entry checked on its arXiv or ACL Anthology page.
@@ -186,7 +219,8 @@
   year          = {2026},
   eprint        = {2610.37364},
   archivePrefix = {arXiv},
-  doi           = {10.48550/arXiv.2610.37364}
+  doi           = {10.48550/arXiv.2610.37364},
+  url = {https://doi.org/10.48550/arXiv.2610.37364}
 }
 
 @misc{hoenicke2026jina,
@@ -195,7 +229,8 @@
   year          = {2026},
   eprint        = {2605.08384},
   archivePrefix = {arXiv},
-  doi           = {10.48550/arXiv.2605.08384}
+  doi           = {10.48550/arXiv.2605.08384},
+  url = {https://doi.org/10.48550/arXiv.2605.08384}
 }
 
 @inproceedings{xiao2025lco,
@@ -204,7 +239,8 @@
   booktitle = {Advances in Neural Information Processing Systems},
   year      = {2025},
   note      = {arXiv:2510.11693},
-  doi       = {10.48550/arXiv.2510.11693}
+  doi       = {10.48550/arXiv.2510.11693},
+  url = {https://doi.org/10.48550/arXiv.2510.11693}
 }
 
 @inproceedings{chen2026e5omni,
@@ -214,7 +250,8 @@
   year      = {2026},
   pages     = {19430--19443},
   publisher = {Association for Computational Linguistics},
-  doi       = {10.18653/v1/2026.findings-acl.970}
+  doi       = {10.18653/v1/2026.findings-acl.970},
+  url = {https://doi.org/10.18653/v1/2026.findings-acl.970}
 }
 
 @misc{boizard2026bidirlm,
@@ -223,7 +260,8 @@
   year          = {2026},
   eprint        = {2604.02045},
   archivePrefix = {arXiv},
-  doi           = {10.48550/arXiv.2604.02045}
+  doi           = {10.48550/arXiv.2604.02045},
+  url = {https://doi.org/10.48550/arXiv.2604.02045}
 }
 
 @misc{elassadi2026maeb,
@@ -232,7 +270,8 @@
   year          = {2026},
   eprint        = {2602.16008},
   archivePrefix = {arXiv},
-  doi           = {10.48550/arXiv.2602.16008}
+  doi           = {10.48550/arXiv.2602.16008},
+  url = {https://doi.org/10.48550/arXiv.2602.16008}
 }
 
 @misc{diack2026waxal,
@@ -241,7 +280,8 @@
   year          = {2026},
   eprint        = {2602.02734},
   archivePrefix = {arXiv},
-  doi           = {10.48550/arXiv.2602.02734}
+  doi           = {10.48550/arXiv.2602.02734},
+  url = {https://doi.org/10.48550/arXiv.2602.02734}
 }
 
 
@@ -265,4 +305,75 @@
   pages = {3314--3318},
   doi = {10.21437/Interspeech.2025-1399},
   url = {https://www.isca-archive.org/interspeech_2025/mitsumori25_interspeech.html}
+}
+
+@inproceedings{leventhal2026kunkado,
+    title = "Kunnafonidilaw ka Cadeau: an {ASR} dataset of present-day {B}ambara",
+    author = "Leventhal, Michael  and
+      Diarra, Yacouba  and
+      Coulibaly, Nouhoum  and
+      Kamat{\'e}, Panga Azazia",
+    booktitle = "Proceedings of the 7th Workshop on {A}frican Natural Language Processing ({A}frica{NLP} 2026)",
+    month = mar,
+    year = "2026",
+    address = "Rabat, Morocco",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.africanlp-main.18/",
+    doi = "10.18653/v1/2026.africanlp-main.18",
+    pages = "190--196",
+    ISBN = "979-8-89176-364-7"
+}
+
+
+@article{baude2016eslo,
+  title = {Les {ESLO}, du portrait sonore au paysage digital},
+  author = {Baude, Olivier and Dugua, C{\'e}line},
+  journal = {Corpus},
+  volume = {15},
+  year = {2016},
+  doi = {10.4000/corpus.2924},
+  url = {https://journals.openedition.org/corpus/2924}
+}
+
+@misc{warden2018speechcommands,
+  title = {Speech Commands: A Dataset for Limited-Vocabulary Speech Recognition},
+  author = {Warden, Pete},
+  year = {2018},
+  eprint = {1804.03209},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/1804.03209},
+  note = {Preprint},
+  doi = {10.48550/arXiv.1804.03209}
+}
+
+@inproceedings{drossos2020clotho,
+  title = {{Clotho}: An Audio Captioning Dataset},
+  author = {Drossos, Konstantinos and Lipping, Samuel and Virtanen, Tuomas},
+  booktitle = {2020 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},
+  year = {2020},
+  pages = {736--740},
+  doi = {10.1109/ICASSP40776.2020.9052990},
+  url = {https://doi.org/10.1109/ICASSP40776.2020.9052990}
+}
+
+@inproceedings{chen2021gigaspeech,
+  title     = {{GigaSpeech: An Evolving, Multi-Domain ASR Corpus with 10,000 Hours of Transcribed Audio}},
+  author    = {Guoguo Chen and Shuzhou Chai and Guan-Bo Wang and Jiayu Du and Wei-Qiang Zhang and Chao Weng and Dan Su and Daniel Povey and Jan Trmal and Junbo Zhang and Mingjie Jin and Sanjeev Khudanpur and Shinji Watanabe and Shuaijiang Zhao and Wei Zou and Xiangang Li and Xuchen Yao and Yongqing Wang and Zhao You and Zhiyong Yan},
+  year      = {2021},
+  booktitle = {{Interspeech 2021}},
+  pages     = {3670--3674},
+  doi       = {10.21437/Interspeech.2021-1965},
+  issn      = {2958-1796},
+  url = {https://www.isca-archive.org/interspeech_2021/chen21o_interspeech.html}
+}
+
+@inproceedings{lee2018spokensquad,
+  title     = {{Spoken SQuAD: A Study of Mitigating the Impact of Speech Recognition Errors on Listening Comprehension}},
+  author    = {Chia-Hsuan Lee and Szu-Lin Wu and Chi-Liang Liu and Hung-yi Lee},
+  year      = {2018},
+  booktitle = {{Interspeech 2018}},
+  pages     = {3459--3463},
+  doi       = {10.21437/Interspeech.2018-1714},
+  issn      = {2958-1796},
+  url = {https://www.isca-archive.org/interspeech_2018/lee18d_interspeech.html}
 }

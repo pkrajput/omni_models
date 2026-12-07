@@ -1,0 +1,36 @@
+\begin{table}[H]
+  \centering\small
+  \setlength{\tabcolsep}{6pt}
+  % source: 4.3 (results_lco_and_gemma_weak_20261113/REPORT.md, section 2)
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Language & Gemma & Jina nano & Jina small & Jina nano repaired \\
+    \midrule
+    Tigrinya & 0.41 & 0.24 & 0.36 & 0.42 \\
+    Ikposo & 0.45 & 0.06 & 0.09 & 0.58 \\
+    Soga & 0.52 & 0.10 & 0.18 & 0.66 \\
+    Amharic & 0.54 & 0.12 & 0.16 & 0.28 \\
+    Malagasy & 0.56 & 0.20 & 0.33 & 0.45 \\
+    Nyankole & 0.61 & 0.05 & 0.15 & 0.58 \\
+    Ewe & 0.64 & 0.16 & 0.12 & 0.63 \\
+    Acholi & 0.65 & 0.13 & 0.27 & 0.56 \\
+    Dagbani & 0.65 & 0.10 & 0.18 & 0.55 \\
+    Dagaare & 0.65 & 0.10 & 0.10 & 0.55 \\
+    Lingala & 0.68 & 0.30 & 0.43 & 0.78 \\
+    Akan & 0.73 & 0.16 & 0.24 & 0.67 \\
+    Wolaytta & 0.79 & 0.55 & 0.82 & 0.88 \\
+    Oromo & 0.81 & 0.45 & 0.51 & 0.74 \\
+    Fula & 0.85 & 0.48 & 0.67 & 0.88 \\
+    Maa & 0.85 & 0.13 & 0.23 & 0.68 \\
+    Shona & 0.85 & 0.33 & 0.44 & 0.74 \\
+    Luganda & 0.87 & 0.08 & 0.18 & 0.66 \\
+    Sidamo & 0.91 & 0.44 & 0.73 & 0.92 \\
+    \midrule
+    Mean of the 19, R@1 & 0.685 & 0.219 & 0.325 & 0.643 \\
+    Mean of the 19, R@10 & 0.905 & 0.479 & 0.602 & 0.893 \\
+    Languages below 0.80 & 13 & 19 & 18 & 16 \\
+    \bottomrule
+  \end{tabular}
+  \caption{\atot{} R@1 among 190 on WAXAL, without centring. ``Repaired'': an earlier Jina nano pilot after the ten-minute Wolof repair (one seed, whose training clips include 13 WAXAL Wolof clips, the same type of speech). None of the 19 languages was used in the repair.}
+  \label{tab:waxal}
+\end{table}

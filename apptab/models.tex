@@ -1,0 +1,22 @@
+\begin{table}[H]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{4pt}
+  % source: 3 (sizes: sources/model_sizes_20261202.json; licences: local model cards)
+  \begin{tabular}{@{}p{4.2cm}p{4.4cm}p{4.2cm}p{2.3cm}@{}}
+    \toprule
+    Model & Role in this paper & Size & Licence \\
+    \midrule
+    EmbeddingGemma 2 & leading omni model; centring only & 0.58B without the image encoder (0.74B in total) & apache-2.0 \\
+    Jina v5 omni nano (retrieval) & reading defect; the model we open and repair & 0.85B without the image encoder (0.95B in total) & not stated in the local card \\
+    Jina v5 omni small & second size of the same family; repaired & 1.26B without the image encoder (1.65B in total) & cc-by-nc-4.0 \\
+    LCO-Embedding-Omni-3B (2605) & shift defect; repaired & 4.04B without the image encoder (4.70B in total); base Qwen2.5-Omni-3B & apache-2.0 \\
+    LCO-Embedding-Omni-7B & shift; prospective test & 8.3B without the image encoder (8.9B in total) & apache-2.0 \\
+    e5-omni-3B & reading defect, prospective test; repaired & 4.04B without the image encoder (4.70B in total); base Qwen2.5-Omni-3B & mit \\
+    e5-omni-7B & reading defect, prospective test & 8.3B without the image encoder (8.9B in total) & mit \\
+    BidirLM-Omni-2.5B-Embedding & reading defect, prospective test; repaired & 2.04B without the image encoder (2.45B in total); base Qwen3, bidirectional & apache-2.0 \\
+    omni-embed-nemotron-3b (NVIDIA) & out of scope: reads speech badly in every language & 4.04B without the image encoder (4.70B in total) & NVIDIA non-commercial \\
+    \bottomrule
+  \end{tabular}
+  \caption{Models. Sizes count every parameter except the image encoder, which no experiment uses; ``3B'' and ``7B'' in model names are nominal. Licences follow the model cards. The two 7B entries were checked against their linked cards on 7 December 2026.}
+  \label{tab:models}
+\end{table}

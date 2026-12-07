@@ -1,0 +1,22 @@
+\begin{table}[H]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}p{3.1cm}p{7.2cm}p{5cm}@{}}
+    \toprule
+Model / check & Evaluation & Recorded result \\
+    \midrule
+Jina nano, seeds & Official FLEURS hit@5, 101 languages & 0.839, 0.838, 0.838. Each seed has 97 gains and no losses above 0.01. \\
+Jina nano, weak languages & 33 languages below 0.50 in the published baseline & Mean 0.367 before tuning, 0.689 after tuning, 0.729 with centring. \\
+Jina nano, centring losses & Change from tuned to tuned and centred & Danish $-0.014$, Greek $-0.012$, Lithuanian $-0.026$. \\
+Jina small & Raw \atot{} R@1, nine African languages & 0.345 to 0.762. Gain 0.417 \ci{0.392}{0.440}. All nine improve. \\
+Jina small & African reading test & 0.505 to 0.975. \\
+LCO-3B, seeds & Raw \atot{} R@1, four African languages & Baseline 0.536. Tuned 0.738, 0.727, 0.734. W-R remains 1.000. \\
+LCO-3B, seeds & Official \ttoa{} hit@5, nine African languages & Baseline 0.539. Tuned 0.672, 0.674, 0.672. \\
+Jina nano, source excluded & Official-data \atot{} hit@5, 20 African languages excluding Wolof & 0.463 to 0.900. \\
+Jina nano, language counts & Official-data \atot{} hit@5, 101 languages & 95 gains above 0.01 and no losses. All 21 African languages improve. \\
+Wolof vs. Shona tuning & Official \ttoa{} hit@5, 99 languages excluding both sources & Means 0.838 and 0.839. Shona has 94 gains and no losses above 0.01. \\
+    \bottomrule
+  \end{tabular}
+  \caption{Additional read-speech results and seed checks. Retrieval groups and metrics differ between rows. All values are from experiments already reported in this draft.}
+  \label{tab:readsupplement}
+\end{table}

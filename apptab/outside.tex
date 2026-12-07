@@ -1,0 +1,33 @@
+\begin{table}[H]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{5pt}
+  % source: 4.2 (results_outside_fleurs_4models_20261113/REPORT.md, both tables)
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Corpus & Jina nano & Jina small & Jina nano repaired & Gemma \\
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{Read, well-resourced}} \\
+    French, Common Voice 27 (Sept.\ 2026) & 0.99 & 0.99 & 1.00 & 0.99 \\
+    Catalan, Common Voice 19 & 0.85 & 0.84 & 0.87 & 0.96 \\
+    Japanese, Common Voice 19 & 0.81 & 0.85 & 0.88 & 0.63 \\
+    \multicolumn{5}{@{}l}{\emph{Read, low-resourced}} \\
+    Kalenjin, Common Voice 19 & 0.55 & 0.68 & 0.77 & 0.89 \\
+    Swahili, Common Voice 19 & 0.53 & 0.61 & 0.73 & 0.86 \\
+    \multicolumn{5}{@{}l}{\emph{Spontaneous, well-resourced}} \\
+    French, ESLO2 (interviews) & 0.90 & 0.84 & 0.94 & 0.94 \\
+    \multicolumn{5}{@{}l}{\emph{Spontaneous, low-resourced}} \\
+    Wolof, Kallaama (radio)$^{\dagger}$ & 0.38 & 0.45 & 0.81 & 0.88 \\
+    Pulaar, Kallaama & 0.37 & 0.43 & 0.86 & 0.94 \\
+    Sereer, Kallaama & 0.10 & 0.09 & 0.69 & 0.75 \\
+    Bambara, Kunkado & 0.28 & 0.38 & 0.74 & 0.84 \\
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{Gap, well-resourced minus low-resourced, at equal speech type [95\%]}} \\
+    Read, \atot & 0.35 \ci{0.29}{0.40} & 0.25 \ci{0.20}{0.30} & 0.17 \ci{0.12}{0.22} & $-0.02$ \ci{-0.06}{+0.03} \\
+    Spontaneous, \atot & 0.61 \ci{0.56}{0.66} & 0.50 \ci{0.44}{0.56} & 0.16 \ci{0.12}{0.21} & $+0.09$ \ci{+0.05}{+0.13} \\
+    Read, \ttoa & 0.25 \ci{0.20}{0.31} & 0.22 \ci{0.17}{0.27} & 0.18 \ci{0.13}{0.23} & $-0.01$ \ci{-0.04}{+0.03} \\
+    Spontaneous, \ttoa & 0.51 \ci{0.44}{0.56} & 0.52 \ci{0.45}{0.58} & 0.25 \ci{0.20}{0.29} & $+0.07$ \ci{+0.02}{+0.12} \\
+    \bottomrule
+  \end{tabular}
+  \caption{\atot{} R@1 among 190 on ten corpora outside FLEURS, and gaps in both directions. ``Repaired'': an earlier Jina nano pilot trained on ten minutes of Kallaama and WAXAL Wolof (one seed). $^{\dagger}$Kallaama Wolof supplied 74 of the 87 clips of that repair, so this cell is not a language never heard. The read-speech gap of Gemma is helped by its weak Japanese; without Japanese it would be about $+0.10$.}
+  \label{tab:outside}
+\end{table}

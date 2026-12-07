@@ -1,0 +1,18 @@
+\begin{table}[H]
+  \centering\small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}p{3.1cm}p{5.7cm}p{6.5cm}@{}}
+    \toprule
+Corpus & Speech and languages used & Evaluation sample \\
+    \midrule
+FLEURS \citep{conneau2023fleurs} & Read speech & 200 test sentences per language in the initial diagnostic protocol. Full test splits in the official task. \\
+WAXAL \citep{diack2026waxal} & Image-prompted spontaneous speech in 19 African languages & 190 clips per language from the ASR test split. Correction comparisons use 140 candidates and 50 separate items for centring. \\
+Kallaama \citep{gauthier2024kallaama} & Spontaneous Wolof, Pulaar and Sereer & 190 clips per language. Wolof recordings include radio speech. \\
+Kunkado \citep{leventhal2026kunkado} & Spontaneous Bambara radio speech & 190 clips. \\
+Common Voice \citep{ardila2020common} & Read Kalenjin, Swahili, Catalan, Japanese and French & 190 clips per language. Version 19 for the first four, and version 27 French clips recorded in September 2026. \\
+ESLO2 \citep{baude2016eslo} & Spontaneous French interviews & 190 clips. \\
+    \bottomrule
+  \end{tabular}
+  \caption{Corpora and sampling for the diagnostic and transfer comparisons. The ten outside-FLEURS evaluations are language-specific samples from Kallaama, Kunkado, Common Voice and ESLO2.}
+  \label{tab:corpora}
+\end{table}

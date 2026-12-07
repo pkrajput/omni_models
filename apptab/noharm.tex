@@ -7,10 +7,10 @@
     \toprule
     Task & Type & Published & Our adapter & Repaired & Difference \\
     \midrule
-    SpeechCommandsZeroshotv0.02 & English isolated words, zero-shot & 0.973 & 0.973 & 0.975 & +0.002 \\
-    SpokenSQuADT2ARetrieval & English spoken question answering, text \ra{} audio & 0.460 & 0.453 & 0.653 & +0.200 \\
-    GigaSpeechT2ARetrieval & English speech, text \ra{} audio & 0.816 & 0.815 & 0.827 & +0.012 \\
-    ClothoT2ARetrieval & environmental sounds and their captions & 0.261 & 0.261 & 0.234 & $-$0.027 \\
+    SpeechCommandsZeroshotv0.02 & English isolated words, zero-shot \citep{warden2018speechcommands} & 0.973 & 0.973 & 0.975 & +0.002 \\
+    SpokenSQuADT2ARetrieval & English spoken question answering, text \ra{} audio \citep{lee2018spokensquad} & 0.460 & 0.453 & 0.653 & +0.200 \\
+    GigaSpeechT2ARetrieval & English speech, text \ra{} audio \citep{chen2021gigaspeech} & 0.816 & 0.815 & 0.827 & +0.012 \\
+    ClothoT2ARetrieval & environmental sounds and their captions \citep{drossos2020clotho} & 0.261 & 0.261 & 0.234 & $-$0.027 \\
     \bottomrule
   \end{tabular}
   \caption{Other audio tasks of the benchmark, Jina nano before and after the repair (main score of each task; one run per cell, no interval; the difference is repaired minus not repaired, both with our adapter). The criterion written in advance counts a drop of more than 0.05 as a cost. \texttt{UrbanSound8KT2ARetrieval} was left out: the published score of Jina nano on it is 0.008, chance level. The gain on spoken question answering was not predicted and rests on this single run.}

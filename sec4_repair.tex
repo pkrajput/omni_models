@@ -52,6 +52,8 @@ The smaller controlled comparisons also show gains from tuning in Jina small, e5
 For e5 and BidirLM, combining tuning and centring gives the highest audio-to-text scores in that comparison (Table~\ref{tab:readingshort}).
 The official African-language subsets show the same ordering for e5, LCO and BidirLM in text-to-audio retrieval, although BidirLM gains little from tuning after centring (Table~\ref{tab:readfix}).
 The subset sizes and candidate pools differ, so these comparisons establish within-model recovery rather than a common ranking of gain sizes.
+BidirLM\textquotesingle s limited text-to-audio gain is not explained by a weaker score on the tested text-only control.
+It retrieves French translations from African-language text at least as well as e5 and LCO in that comparison (Table~\ref{tab:textcontrol}), leaving the cause unresolved.
 
 \paragraph{Sentence matching and alignment both improve.}
 The reading-test gains in Jina, e5 and BidirLM show that tuning helps sentence matching without text (Tables~\ref{tab:layers} and~\ref{tab:readingshort}).
