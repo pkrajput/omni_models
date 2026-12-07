@@ -69,4 +69,13 @@ However, the reading test is not a precise predictor of the size of that benefit
 Gemma is a further boundary case. In a separate pilot, tuning gave less than centring alone and their combination added no benefit (Appendix~\ref{app:corrections}).
 The best correction therefore depends on the model and the task.
 
+% Queue this two-column figure ahead of RQ3 so it appears beside that discussion.
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_open_curve3.pdf}
+  % source: figures/fig_open_curve3.json (6.4, 6.7b four cells on all languages; Gemma: 4.4)
+  \caption{Transfer across the official FLEURS task after ten minutes of Wolof tuning. Each curve independently sorts the 101 languages by text-to-audio hit@5, so a rank need not denote the same language across curves. Dashed curves show released models, solid curves show tuning, and dotted curves add centring. Grey shows published EmbeddingGemma~2. Jina uses a published baseline, while e5 and LCO use our runs. LCO uses version 2605. Each repaired curve uses one seed, and the benchmark includes Wolof. Per-language regressions are discussed in Section~\ref{sec:transfer}.}
+  \label{fig:open}
+\end{figure*}
+
 \rqanswer{Answer to RQ2}{Interface tuning and centring each recover substantial retrieval performance. Together they add about 30 to 50 percentage points on WAXAL in the four repaired families (Table~\ref{tab:fix}). Centring alone is the useful correction for Gemma in the tested pilot.}

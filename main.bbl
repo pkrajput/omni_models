@@ -1,4 +1,4 @@
-\begin{thebibliography}{26}
+\begin{thebibliography}{27}
 \providecommand{\natexlab}[1]{#1}
 
 \bibitem[{Ardila et~al.(2020)Ardila, Branson, Davis, Kohler, Meyer, Henretty,
@@ -9,6 +9,16 @@ Rosana Ardila, Megan Branson, Kelly Davis, Michael Kohler, Josh Meyer, Michael
 \newblock Common voice: A massively-multilingual speech corpus.
 \newblock In \emph{Proceedings of the Twelfth Language Resources and Evaluation
   Conference}, pages 4218--4222.
+
+\bibitem[{Bentivogli et~al.(2021)Bentivogli, Cettolo, Gaido, Karakanta,
+  Martinelli, Negri, and Turchi}]{bentivogli2021cascade}
+Luisa Bentivogli, Mauro Cettolo, Marco Gaido, Alina Karakanta, Alberto
+  Martinelli, Matteo Negri, and Marco Turchi. 2021.
+\newblock \href {https://doi.org/10.18653/v1/2021.acl-long.224} {Cascade versus
+  direct speech translation: Do the differences still make a difference?}
+\newblock In \emph{Proceedings of the 59th Annual Meeting of the Association
+  for Computational Linguistics and the 11th International Joint Conference on
+  Natural Language Processing (Volume 1: Long Papers)}, pages 2873--2887.
 
 \bibitem[{Boizard et~al.(2026)Boizard, Deschamps-Berger, Gisserot-Boukhlef,
   Hudelot, and Colombo}]{boizard2026bidirlm}
@@ -101,8 +111,9 @@ Philipp Koehn. 2004.
 
 \bibitem[{Liang et~al.(2022)Liang, Zhang, Kwon, Yeung, and Zou}]{liang2022mind}
 Weixin Liang, Yuhui Zhang, Yongchan Kwon, Serena Yeung, and James Zou. 2022.
-\newblock Mind the gap: Understanding the modality gap in multi-modal
-  contrastive representation learning.
+\newblock \href {https://doi.org/10.52202/068431-1280} {Mind the gap:
+  Understanding the modality gap in multi-modal contrastive representation
+  learning}.
 \newblock In \emph{Advances in Neural Information Processing Systems},
   volume~35.
 

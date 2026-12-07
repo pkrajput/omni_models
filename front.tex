@@ -15,36 +15,33 @@ These results demonstrate that rich, usable speech representations already resid
 
 Spoken search in low-resource languages (LRLs) can fail before a query reaches the search index.
 In a cascaded system, speech must first be transcribed and, when needed, translated before the resulting text can be matched against documents.
-Errors can build up at each stage where language support is weak.
+Recognition errors can pass into translation and affect the text used for search \citep{bentivogli2021cascade}.
 Omni-modal embedding models offer a direct path by mapping speech and text into a shared vector space \citep{schechtervera2026embeddinggemma2,hoenicke2026jina,xiao2025lco,chen2026e5omni,boizard2026bidirlm}.
 A spoken query can then retrieve text without first producing a transcript.
 This offers a route to spoken search where transcribed data are scarce.
 
-Strong benchmark averages can hide where this approach fails.
-The FLEURS retrieval task in MAEB uses written sentences read aloud and reports an average over languages \citep{conneau2023fleurs,elassadi2026maeb}.
-In our evaluation, these averages hide large gaps on African LRLs across most model families.
-Read speech also leaves a separate question about performance on spontaneous speech.
-WAXAL tests this setting through recordings of speakers describing images in their own words \citep{diack2026waxal}.
+The FLEURS \citep{conneau2023fleurs} text-to-audio retrieval task in the Massive Audio Embedding Benchmark (MAEB) \citep{elassadi2026maeb} evaluates recordings of people reading supplied sentences.
+For each language, it measures how often a written query retrieves its matching recording among the five highest-ranked recordings.
+The overall task score is the mean of these language-specific scores.
+A model can therefore score well overall while performing poorly in particular languages.
+In our evaluation, these benchmark numbers hide large gaps on African LRLs across most model families.
+Read speech also leaves open how well models handle queries that people form as they speak.
+WAXAL \citep{diack2026waxal} provides recordings of speakers describing images in their own words, which we use to test spontaneous-speech retrieval.
 Even the model that leads on FLEURS struggles in this setting.
-The gap matters because spoken search must handle queries that people form as they speak.
-Success on read sentences does not establish that ability.
 
-Collecting more transcribed speech is a plausible response to these failures.
-Yet a low retrieval score cannot tell us whether a model lacks useful speech representations or fails to use what it already encodes.
-Speech passes through an audio encoder and an audio interface into a language model before becoming a search vector.
-We examine two points where this path can fail.
-At the audio interface, encoded speech features may not reach the language model in usable form.
-In the output space, the final speech vectors may preserve sentence identity while remaining poorly aligned with their matching text.
-These failures call for different corrections.
-Locating them can help determine whether more training data are needed and which part of the model needs to change.
+Larger and more diverse training sets have improved speech recognition and expanded its language coverage \citep{radford2023whisper,pratap2024mms}.
+Collecting more speech is therefore a reasonable response to poor performance in an underrepresented language.
+For an existing embedding model, however, a low retrieval score does not establish which part of the system needs more training.
+Models such as Jina connect a pretrained audio encoder to a language model through a learned interface \citep{hoenicke2026jina}.
+Useful speech information may be present in the encoder but fail to reach the language model in usable form.
+This possibility matters when deciding whether to collect new data or improve how existing representations are used.
 
-We study eight omni-modal embedding models from five families.
-A text-free cross-speaker test asks whether one recording retrieves the same sentence spoken by another person.
-It tests sentence identity independently of text alignment, while layer-wise analysis traces the failure within Jina nano.
-We then compare two small corrections.
-Audio-interface tuning uses ten minutes of read speech from one African language and updates the interface, including the final encoder layers, while keeping the language model frozen.
-Unlabelled centring subtracts the mean vector for each modality, estimated from fifty held-out clips and unpaired texts per target language.
-We evaluate both corrections separately and together on read and spontaneous speech.
+Alignment provides another possible explanation for poor retrieval.
+In image-text models, different modalities can occupy separate regions even within a shared embedding space \citep{liang2022mind}.
+Work on omni-modal embeddings also finds that differences in the distributions of vectors across modalities can make retrieval rankings less stable \citep{chen2026e5omni}.
+These findings motivate separating a failure to use speech information at the audio interface from a failure to align the final speech vectors with text.
+For spontaneous African speech, it remains unclear how much each stage contributes, how much small corrections can recover, and whether gains depend on the language used for tuning.
+These questions determine what kind of additional training is needed and whether a repair will hold beyond the language and speech setting in which it was developed.
 
 \paragraph{Research questions.}
 The evaluation addresses four questions.

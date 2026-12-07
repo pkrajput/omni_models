@@ -5,14 +5,6 @@
 Transfer holds across languages, speech settings and several model families, but preservation of other capabilities is not universal.
 We therefore report the gains together with the cases where averages conceal a loss.
 
-\begin{figure*}[!t]
-  \centering
-  \includegraphics[width=\textwidth]{fig_open_curve3.pdf}
-  % source: figures/fig_open_curve3.json (6.4, 6.7b four cells on all languages; Gemma: 4.4)
-  \caption{Transfer across the official FLEURS task after ten minutes of Wolof tuning. Each curve independently sorts the 101 languages by text-to-audio hit@5, so a rank need not denote the same language across curves. Dashed curves show released models, solid curves show tuning, and dotted curves add centring. Grey shows published EmbeddingGemma~2. Jina uses a published baseline, while e5 and LCO use our runs. LCO uses version 2605. Each repaired curve uses one seed, and the benchmark includes Wolof. Per-language regressions are discussed in Section~\ref{sec:transfer}.}
-  \label{fig:open}
-\end{figure*}
-
 \paragraph{Languages absent from tuning.}
 On the official FLEURS task, Jina nano rises from the published 0.630 to 0.839 hit@5 over 101 languages, a gain of 0.209 \ci{0.181}{0.237} over languages. % source: 6.4
 Using the 0.01 change threshold, 97 languages improve, four are unchanged and none declines. Three tuning seeds give similar means (Appendix~\ref{app:maeb}). % source: 6.4

@@ -2,9 +2,15 @@
 \section{Methodology}
 \label{sec:setup}
 
-We separate diagnosis from correction.
-RQ1 examines what speech information survives along the retrieval path.
-RQ2 compares the two corrections, RQ3 tests their transfer and costs, and RQ4 changes the tuning language while keeping the training recipe fixed.
+Our evaluation follows the four research questions.
+For RQ1, a cross-speaker test asks whether one recording retrieves the same sentence spoken by another person, without using text.
+This separates sentence matching from speech-text alignment.
+Layer-wise analysis then traces the failure within Jina nano.
+
+For RQ2, we compare audio-interface tuning and unlabelled centring, both separately and together.
+RQ3 tests their transfer to languages absent from tuning and to spontaneous speech, alongside checks for losses on other audio tasks.
+RQ4 changes the source language while keeping the tuning budget and recipe fixed.
+The following sections define the models, data and procedures used for these comparisons.
 
 \paragraph{Models and data.}
 The eight models cover five families, EmbeddingGemma~2 \citep{schechtervera2026embeddinggemma2}, Jina v5 omni nano and small \citep{hoenicke2026jina}, LCO-Embedding-Omni 3B and 7B \citep{xiao2025lco}, e5-omni 3B and 7B \citep{chen2026e5omni}, and BidirLM-Omni \citep{boizard2026bidirlm}.
