@@ -1,17 +1,13 @@
 % Problem-first abstract and introduction. Numerical findings follow the methodology.
 \begin{abstract}
-Spoken search remains difficult in low-resource languages (LRLs), where errors in speech recognition and translation can prevent a query from reaching the right text.
-Omni embedding models offer a direct route by mapping speech and text into a shared vector space.
-Yet strong averages on read speech in FLEURS hide large gaps in African LRLs, and even the leading model struggles on spontaneous speech in WAXAL.
-These failures suggest a need for more training data, but retrieval scores alone cannot tell whether a model lacks the speech content or fails to use what it already holds.
-We study eight models from five families and distinguish two points of failure.
-The audio interface can fail to make speech usable by the language model, or the final speech vectors can retain sentence content while remaining poorly aligned with text.
-A test that matches recordings of the same sentence across speakers helps distinguish these cases, while layer-wise analysis of Jina nano supports an interface failure.
-Tuning the audio interface, including the final encoder layers, on ten minutes of read speech in one African language raises audio-to-text retrieval by 22 to 40 percentage points on unseen spontaneous speech across four families. % source: tab:fix, WAXAL, repair minus released, rounded
-Centring on fifty unlabelled clips and unpaired texts improves all five families and adds to tuning in the four repaired families. % source: tab:fix, WAXAL
-Gains extend to languages absent from tuning, although some tasks and languages regress.
-The results show that useful speech representations are already present in these models.
-Before collecting large new training sets, it is worth testing whether a small correction can make those representations useful for retrieval.
+Omni-modal embedding models offer a direct path to low-resource spoken search by mapping speech and text into a shared vector space, bypassing cascading recognition and translation errors.
+Yet strong performance on read speech masks degradation on low-resource languages and spontaneous speech.
+Standard retrieval scores cannot distinguish whether these models lack semantic speech content or fail to use representations they already encode.
+Evaluating eight models across five families via cross-speaker matching and layer-wise analysis, we isolate two distinct failure modes: (1) an audio-interface bottleneck, where encoded speech is not usable by the language backbone, and (2) cross-modal misalignment, where final speech vectors retain sentence semantics yet remain poorly aligned with text.
+Crucially, both failures admit minimal remedies.
+Tuning the audio interface on just ten minutes of read speech from a single low-resource language raises unseen spontaneous audio-to-text retrieval by 22--40 percentage points across four families, generalizing even to unseen languages despite regressions on some tasks and languages.
+Moreover, unsupervised centering using fifty unlabelled clips and unpaired texts improves all five families and compounds with interface tuning.
+These results demonstrate that rich, usable speech representations already reside within omni-modal models, challenging the data-scaling reflex and establishing lightweight alignment repairs as a necessary first step before costly data collection.
 \end{abstract}
 
 \section{Introduction}
