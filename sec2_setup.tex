@@ -2,13 +2,6 @@
 \section{Methodology}
 \label{sec:setup}
 
-Our evaluation separates language differences from changes in speech style.
-RQ1 compares retrieval and cross-speaker sentence matching between well-resourced and African low-resource languages on read speech, with layer-wise analysis in Jina nano.
-RQ2 measures recovery on read speech using audio-interface tuning and unlabelled centring, alone and together.
-RQ3 tests transfer from read-speech tuning to spontaneous speech and measures the added effect of centring in that target setting.
-RQ4 varies the tuning language and tests a shuffled-transcript control.
-We also check gains across model families and losses on individual languages or other audio tasks.
-
 \paragraph{Models and data.}
 The eight models cover five families, EmbeddingGemma~2 \citep{schechtervera2026embeddinggemma2}, Jina v5 omni nano and small \citep{hoenicke2026jina}, LCO-Embedding-Omni 3B and 7B \citep{xiao2025lco}, e5-omni 3B and 7B \citep{chen2026e5omni}, and BidirLM-Omni \citep{boizard2026bidirlm}.
 Their sizes range from 0.58B to 8.3B parameters, excluding the unused image encoder (Appendix~\ref{app:models}). % source: original sec2_setup, model sizes
