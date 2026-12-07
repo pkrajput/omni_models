@@ -10,6 +10,14 @@ Moreover, unsupervised centering using fifty unlabelled clips and unpaired texts
 These results demonstrate that rich, usable speech representations already reside within omni-modal models, challenging the data-scaling reflex and establishing lightweight alignment repairs as a necessary first step before costly data collection.
 \end{abstract}
 
+% Queue the full-width overview on page 1 so it appears at the top of page 2.
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{omni_speech_overview.pdf}
+  \caption{Overview of the study. We diagnose retrieval failures, test audio-interface tuning and unlabelled centring, and evaluate transfer across languages and speech settings. The audio path illustrates Jina nano. Centring uses unpaired data from the target setting.}
+  \label{fig:overview}
+\end{figure*}
+
 \section{Introduction}
 \label{sec:intro}
 
@@ -43,6 +51,7 @@ These findings motivate separating a failure to use speech information at the au
 For African LRLs, we need to establish where retrieval fails and how much can be recovered on read speech.
 Whether a correction transfers to spontaneous speech is a separate question, as is how its gains depend on the tuning language and the quality of its speech-text pairs.
 These questions determine what kind of additional training is needed and whether a repair will hold beyond the language and speech setting in which it was developed.
+Figure~\ref{fig:overview} summarises the diagnosis, corrections and transfer tests.
 
 \paragraph{Research questions.}
 The evaluation addresses four questions.
