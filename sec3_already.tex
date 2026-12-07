@@ -1,11 +1,10 @@
 % RQ1. Sources retained in the original tables and the pre-revision snapshot.
-\section{RQ1. Where does retrieval fail?}
+\section{RQ1. Where do language differences emerge?}
 \label{sec:already}
 
-The failures have two forms.
-Some models lose sentence identity in their final audio vectors.
-Others keep it but rank the matching text poorly.
-Tables~\ref{tab:gap} and~\ref{tab:layers} separate these behaviours and trace one of them inside Jina nano.
+We first compare African and well-resourced languages on read speech, so the language comparison does not also change speech style.
+Table~\ref{tab:gap} compares transcript retrieval with cross-speaker sentence matching.
+Table~\ref{tab:layers} then follows the representations through Jina nano to locate where its language gap emerges.
 
 \begin{table}[!htbp]
   \centering\small
@@ -33,25 +32,18 @@ Tables~\ref{tab:gap} and~\ref{tab:layers} separate these behaviours and trace on
   \label{tab:gap}
 \end{table}
 
-\paragraph{Read-speech averages hide language gaps.}
+\paragraph{Retrieval differs between language groups.}
 Four families retrieve African-language transcripts much less reliably than well-resourced ones under the same protocol (Table~\ref{tab:gap}).
 For example, Jina nano falls from 0.785 to 0.183 R@1, a gap of 0.60 \ci{0.46}{0.73} over languages. % source: original sec3_already, 4.1
 The larger LCO and e5 models retain large gaps, so model size alone does not resolve them.
 The pattern also appears in corpora outside FLEURS (Appendix~\ref{app:outside}).
 Gemma is the exception on read speech, with high scores in both language groups.
 
-\paragraph{Spontaneous speech exposes a further weakness.}
-Gemma's success on FLEURS does not carry over to WAXAL.
-Its audio-to-text R@1 is 0.709 on the matched correction protocol, and several languages remain far below its average (Table~\ref{tab:gemmawaxal}). % source: original sec3_already, 6.2
-Comparisons within languages present in both corpora also show a drop (Appendix~\ref{app:waxal}).
-This is not a direct subtraction from the leaderboard score, which uses a different metric, retrieval direction and candidate pool.
-It is evidence that strong read-speech retrieval does not settle the spontaneous-speech problem.
-
 \paragraph{Sentence identity and text alignment can fail separately.}
 The reading test is weak on African languages for both Jina models, both e5 models and BidirLM-Omni (Table~\ref{tab:gap}).
 Poor transcript retrieval in these models is accompanied by weak matching between recordings of the same sentence.
 LCO retains sentence identity much better despite poor transcript retrieval.
-Gemma also succeeds on the reading test on FLEURS, yet benefits from centring on WAXAL (Section~\ref{sec:centring}).
+Gemma succeeds on both tests in this read-speech comparison.
 We call weak sentence matching a \emph{reading defect} and poor speech-text alignment despite strong sentence matching an \emph{output-space shift}.
 These are useful diagnostic patterns, and a model can show both.
 
@@ -92,4 +84,4 @@ The reading test did not predict the size of the centring benefit for every mode
 A rule fixed on the first three models held for three later models and failed for LCO-7B (Appendix~\ref{app:diagnosis}). % source: 5.2
 We use the test to distinguish failure patterns, not as a guaranteed rule for choosing a correction.
 
-\rqanswer{Answer to RQ1}{African-speech retrieval can fail at the audio interface or in the final alignment with text. Jina nano provides direct evidence for an interface problem, while the cross-model reading tests reveal both patterns (Tables~\ref{tab:gap} and~\ref{tab:layers}). They do not prove that the projector alone explains every model's failure.}
+\rqanswer{Answer to RQ1}{In Jina nano, the language gap is small in the coarse encoder probe and grows inside the language model (Table~\ref{tab:layers}). Across models, weak transcript retrieval can accompany either weak or strong sentence matching (Table~\ref{tab:gap}). This supports an interface failure in Jina nano and alignment problems in other cases. It does not establish a single cause across families or rule out other sources of failure.}

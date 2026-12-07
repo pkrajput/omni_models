@@ -1,10 +1,10 @@
-% RQ2. Gains are within-model differences from tab:fix unless stated otherwise.
-\section{RQ2. How much can be recovered?}
+% RQ2. Read-speech recovery, separated from spontaneous-speech transfer.
+\section{RQ2. How much read-speech retrieval can be recovered?}
 \label{sec:repair}
 
-Both corrections improve spontaneous-speech retrieval, and their combination gives the largest gains in the four repaired families.
-Table~\ref{tab:fix} keeps the released model, centring alone, tuning alone and their combination side by side.
-The main comparison uses audio-to-text retrieval on WAXAL, the setting that motivated the study.
+Both corrections improve retrieval on the tested African read-speech subsets, but their effects depend on the model and retrieval direction.
+Table~\ref{tab:readfix} separates African-language scores from broader benchmark means.
+The controlled comparisons in Table~\ref{tab:readingshort} provide additional audio-to-text evidence on languages absent from tuning.
 
 \begin{figure*}[!t]
   \centering
@@ -23,19 +23,18 @@ The main comparison uses audio-to-text retrieval on WAXAL, the setting that moti
     \cmidrule(lr){2-3}\cmidrule(lr){4-5}
     Model & raw & centred & raw & centred \\
     \midrule
-    \multicolumn{5}{@{}l}{\emph{Spontaneous speech, WAXAL, 19 African lang., \atot{} R@1}} \\
-    EmbeddingGemma 2 & 0.709 & \textbf{0.904} & --    & -- \\
-    Jina nano        & 0.245 & 0.412 & 0.646 & \textbf{0.741} \\
-    e5-omni-3B       & 0.042 & 0.314 & 0.365 & \textbf{0.501} \\
-    LCO-3B           & 0.363 & 0.615 & 0.581 & \textbf{0.664} \\
-    BidirLM-Omni     & 0.103 & 0.312 & 0.353 & \textbf{0.438} \\
+    \multicolumn{5}{@{}l}{\emph{FLEURS, African languages only, \ttoa{} hit@5}} \\
+    % source: apptab/four_cells.tex, 21 African languages
+    e5-omni-3B (21) & 0.226 & 0.705 & 0.433 & \textbf{0.889} \\
+    LCO-3B (21) & 0.617 & 0.843 & 0.745 & \textbf{0.888} \\
+    % source: original tab:fix, nine African languages
+    BidirLM-Omni (9) & 0.471 & 0.667 & 0.486 & \textbf{0.682} \\
     \midrule
     \multicolumn{5}{@{}l}{\emph{Official FLEURS task, 101 languages, \ttoa{} hit@5}} \\
     EmbeddingGemma 2 & 0.977 & \textbf{0.983} & --    & -- \\
     Jina nano        & 0.630$^{\ast}$ & -- & 0.839 & \textbf{0.860} \\
     e5-omni-3B       & 0.543 & 0.829 & 0.638 & \textbf{0.907} \\
     LCO-3B           & 0.798 & 0.872 & 0.844 & \textbf{0.891} \\
-    BidirLM-Omni$^{\dagger}$ & 0.471 & 0.667 & 0.486 & \textbf{0.682} \\
     \multicolumn{5}{@{}l}{\emph{Same data, each recording ranks the texts, \atot{} hit@5}} \\
     Jina nano        & 0.577 & 0.745 & 0.847 & \textbf{0.882} \\
     \midrule
@@ -43,39 +42,42 @@ The main comparison uses audio-to-text retrieval on WAXAL, the setting that moti
     Jina nano        & 0.819 & 0.840 & 0.858 & \textbf{0.878} \\
     \bottomrule
   \end{tabular}
-  \caption{Interface tuning and centring, alone and together. WAXAL uses 140 candidates in every condition. Tuning uses ten minutes of FLEURS Wolof. Wolof is absent from WAXAL's 19 languages but included in the 101-language FLEURS benchmark. No WAXAL clip is used in this tuning. Centring uses separate unlabelled target-language items. Bold marks the best reported score per row. $^{\ast}$Published baseline. $^{\dagger}$Nine African languages only. LCO-3B uses version 2605. Repaired cells use one seed except Jina nano on WAXAL and official FLEURS, which use three.}
-  \label{tab:fix}
+  \caption{Recovery on read speech. The first block reports African-language subsets, with language counts in parentheses. The remaining blocks provide broader benchmark context. Tuning uses ten minutes of FLEURS Wolof. Wolof is included in the 21- and 101-language FLEURS groups, so these means do not describe only languages absent from tuning. Centring uses separate unlabelled target-language items. Bold marks the best reported score per row. $^{\ast}$Published baseline. LCO-3B uses version 2605. Repaired cells use one seed except Jina nano on official FLEURS, which uses three.}
+  \label{tab:readfix}
 \end{table}
 
-\paragraph{Interface tuning recovers usable sentence content.}
-Ten minutes of FLEURS Wolof improve audio-to-text R@1 on WAXAL by 22 to 40 percentage points across Jina nano, e5-omni-3B, LCO-3B and BidirLM-Omni. % source: tab:fix, rounded differences 0.401, 0.323, 0.218, 0.250
-The reading-test gains in Jina, e5 and BidirLM show that the effect extends to sentence matching without text (Tables~\ref{tab:layers} and~\ref{tab:readingshort}).
-For Jina nano, Figure~\ref{fig:movement} shows the corresponding movement towards each sentence's text vector, including a language absent from tuning.
+\paragraph{Recovery in African low-resource languages.}
+On the official FLEURS data, Jina nano's audio-to-text score rises from 0.463 to 0.900 hit@5 over the 20 African languages other than Wolof (Appendix~\ref{app:a2t}). % source: previous sec5_transfer, 6.9
+The smaller controlled comparisons also show gains from tuning in Jina small, e5, LCO and BidirLM (Appendix~\ref{app:readingrepair}).
+For e5 and BidirLM, combining tuning and centring gives the highest audio-to-text scores in that comparison (Table~\ref{tab:readingshort}).
+The official African-language subsets show the same ordering for e5, LCO and BidirLM in text-to-audio retrieval, although BidirLM gains little from tuning after centring (Table~\ref{tab:readfix}).
+The subset sizes and candidate pools differ, so these comparisons establish within-model recovery rather than a common ranking of gain sizes.
+
+\paragraph{Sentence matching and alignment both improve.}
+The reading-test gains in Jina, e5 and BidirLM show that tuning helps sentence matching without text (Tables~\ref{tab:layers} and~\ref{tab:readingshort}).
+Figure~\ref{fig:movement} shows how Jina nano's audio vectors move towards their matching text in Wolof and in Yoruba, which is absent from tuning.
 The text path remains fixed, so these changes come from the audio side.
+Centring can improve retrieval without changing the model weights.
+Its benefit on African read speech appears in both retrieval directions, but centring the audio side alone does not give the same text-to-audio benefit (Table~\ref{tab:centringt2a}).
+Gemma already performs well on read speech and has less room to improve.
 
-
-\paragraph{Centring recovers alignment without labels.}
-\label{sec:centring}
-On WAXAL, centring alone adds 17 to 27 percentage points across the five families (Table~\ref{tab:fix}). % source: tab:fix, rounded differences 0.195, 0.167, 0.272, 0.252, 0.209
-Gemma rises from 0.709 to 0.904 R@1, a gain of 0.195 \ci{0.179}{0.211}. % source: 6.1
-Every WAXAL language improves for this model (Table~\ref{tab:gemmawaxal}).
-Its text-to-audio retrieval also improves, as reported in Appendix~\ref{app:corrections}.
-Centring the audio side alone does not give the same benefit in that direction, which motivates correcting both modalities.
-
-\paragraph{The corrections address partly different errors.}
-Combining them adds 30 to 50 percentage points over the released WAXAL scores in the four repaired families (Table~\ref{tab:fix}). % source: tab:fix, rounded differences 0.496, 0.459, 0.301, 0.335
-The extra benefit of tuning after centring is larger for Jina, e5 and BidirLM than for LCO, consistent with their weaker reading-test scores.
-However, the reading test is not a precise predictor of the size of that benefit.
-Gemma is a further boundary case. In a separate pilot, tuning gave less than centring alone and their combination added no benefit (Appendix~\ref{app:corrections}).
-The best correction therefore depends on the model and the task.
-
-% Queue this two-column figure ahead of RQ3 so it appears beside that discussion.
 \begin{figure*}[!t]
   \centering
   \includegraphics[width=\textwidth]{fig_open_curve3.pdf}
   % source: figures/fig_open_curve3.json (6.4, 6.7b four cells on all languages; Gemma: 4.4)
-  \caption{Transfer across the official FLEURS task after ten minutes of Wolof tuning. Each curve independently sorts the 101 languages by text-to-audio hit@5, so a rank need not denote the same language across curves. Dashed curves show released models, solid curves show tuning, and dotted curves add centring. Grey shows published EmbeddingGemma~2. Jina uses a published baseline, while e5 and LCO use our runs. LCO uses version 2605. Each repaired curve uses one seed, and the benchmark includes Wolof. Per-language regressions are discussed in Section~\ref{sec:transfer}.}
+  \caption{Transfer across the official FLEURS task after ten minutes of Wolof tuning. Each curve independently sorts the 101 languages by text-to-audio hit@5, so a rank need not denote the same language across curves. Dashed curves show released models, solid curves show tuning, and dotted curves add centring. Grey shows published EmbeddingGemma~2. Jina uses a published baseline, while e5 and LCO use our runs. LCO uses version 2605. Each repaired curve uses one seed, and the benchmark includes Wolof. Per-language regressions are discussed in Section~\ref{sec:repair}.}
   \label{fig:open}
 \end{figure*}
 
-\rqanswer{Answer to RQ2}{Interface tuning and centring each recover substantial retrieval performance. Together they add about 30 to 50 percentage points on WAXAL in the four repaired families (Table~\ref{tab:fix}). Centring alone is the useful correction for Gemma in the tested pilot.}
+\paragraph{Broader read-speech transfer and its limits.}
+The language-level curves in Figure~\ref{fig:open} place the African-language gains in a wider context.
+Jina improves across most of the full FLEURS benchmark, with similar means across three tuning seeds (Appendix~\ref{app:maeb}).
+That aggregate includes Wolof and is not an entirely unseen-language result.
+Jina also improves on Common Voice, another read-speech corpus, though its gain is smaller (Table~\ref{tab:readfix}).
+Some of the FLEURS gain may therefore reflect adaptation to that corpus.
+
+The higher means do not imply that every language improves.
+Without centring, e5 loses on some non-African languages despite improving its overall mean.
+Centring removes those losses relative to the released baseline, but LCO retains some regressions, and adding centring lowers a few languages relative to tuned Jina (Table~\ref{tab:fourcells} and Appendix~\ref{app:maeb}).
+
+\rqanswer{Answer to RQ2}{Tuning and centring each recover read-speech retrieval performance on the tested African-language subsets. Their combination gives the best scores in the available four-condition comparisons (Tables~\ref{tab:readfix} and~\ref{tab:readingshort}). Recovery varies by model and direction, and broader benchmark gains can coexist with per-language losses. The evidence supports useful recovery, not a uniform gain across all African LRLs.}

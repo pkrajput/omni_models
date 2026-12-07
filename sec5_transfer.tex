@@ -1,38 +1,57 @@
-% RQ3. Transfer and regressions, formerly spread across repair and centring sections.
-\section{RQ3. How far do the gains transfer?}
+% RQ3. Transfer from read-speech tuning to spontaneous speech.
+\section{RQ3. Does read-speech tuning transfer to spontaneous speech?}
 \label{sec:transfer}
 
-Transfer holds across languages, speech settings and several model families, but preservation of other capabilities is not universal.
-We therefore report the gains together with the cases where averages conceal a loss.
+WAXAL changes both the speech setting and the corpus, and its test languages exclude Wolof.
+Table~\ref{tab:fix} compares the released models with read-speech tuning, target-setting centring and their combination under one retrieval protocol.
+This separates the transfer from paired read-speech training from the added use of unlabelled spontaneous-speech data.
 
-\paragraph{Languages absent from tuning.}
-On the official FLEURS task, Jina nano rises from the published 0.630 to 0.839 hit@5 over 101 languages, a gain of 0.209 \ci{0.181}{0.237} over languages. % source: 6.4
-Using the 0.01 change threshold, 97 languages improve, four are unchanged and none declines. Three tuning seeds give similar means (Appendix~\ref{app:maeb}). % source: 6.4
-This benchmark includes Wolof, so the aggregate is not an entirely unseen-language result.
-In the reverse, audio-to-text direction, the 20 African languages other than Wolof rise from 0.463 to 0.900 hit@5 (Appendix~\ref{app:a2t}). % source: 6.9
-The language-level curves in Figure~\ref{fig:open} show that gains also extend beyond the weakest languages.
+\begin{table}[!htbp]
+  \centering\small
+  \setlength{\tabcolsep}{3.4pt}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    & \multicolumn{2}{c}{Released} & \multicolumn{2}{c}{Repaired} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    Model & raw & centred & raw & centred \\
+    \midrule
+    \multicolumn{5}{@{}l}{\emph{Spontaneous speech, WAXAL, 19 African lang., \atot{} R@1}} \\
+    EmbeddingGemma 2 & 0.709 & \textbf{0.904} & --    & -- \\
+    Jina nano        & 0.245 & 0.412 & 0.646 & \textbf{0.741} \\
+    e5-omni-3B       & 0.042 & 0.314 & 0.365 & \textbf{0.501} \\
+    LCO-3B           & 0.363 & 0.615 & 0.581 & \textbf{0.664} \\
+    BidirLM-Omni     & 0.103 & 0.312 & 0.353 & \textbf{0.438} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Transfer to spontaneous speech on WAXAL. Every condition uses the same 140 candidates in each of 19 African languages. Tuning uses ten minutes of FLEURS Wolof, which is absent from the test languages, and no WAXAL clip. Centring uses separate unlabelled clips and unpaired texts from each target language. Bold marks the best reported score per row. LCO-3B uses version 2605. Tuned Jina nano uses three seeds and the other tuned models use one. Dashes mark unreported cells in this protocol.}
+  \label{tab:fix}
+\end{table}
 
-\paragraph{A new corpus and a new speech setting.}
-The WAXAL results in Table~\ref{tab:fix} use neither the tuning corpus nor the tuning language.
-All four repaired families improve on this spontaneous speech despite being tuned on read speech.
-For e5, LCO and BidirLM, all 19 WAXAL languages improve with tuning alone. % source: 6.9
+\paragraph{Read-speech performance does not settle spontaneous retrieval.}
+Even Gemma, which leads on FLEURS, struggles on WAXAL and has large differences between languages (Table~\ref{tab:gemmawaxal}).
+Comparisons within languages present in both corpora also show a drop (Appendix~\ref{app:waxal}).
+This is not a direct subtraction from the leaderboard score, which uses a different metric, retrieval direction and candidate pool.
+
+\paragraph{Read-speech tuning transfers across the change in setting.}
+Ten minutes of FLEURS Wolof raise WAXAL audio-to-text retrieval by 22 to 40 percentage points across the four repaired families (Table~\ref{tab:fix}). % source: tab:fix, repair minus released, rounded
+For e5, LCO and BidirLM, all 19 WAXAL languages improve with tuning alone. % source: previous sec5_transfer, 6.9
 Jina's improvement is also stable across three seeds.
-On Common Voice, another read-speech corpus, its mean gain is smaller, 0.039 \ci{0.034}{0.045}, with 94 languages improving and one declining (Table~\ref{tab:fix}). % source: 6.6
-Some of the larger FLEURS gain may therefore reflect adaptation to that corpus.
-WAXAL provides evidence that the effect also transfers beyond it.
+These gains show that tuning on spontaneous speech from the target corpus is not required for recovery in this experiment.
+Because both corpus and speech style change, the result does not isolate a speech-style effect.
 
-\paragraph{Model families and retrieval directions.}
-The recipe improves audio-to-text retrieval in each of the five models repaired across four families, including Jina small (Appendix~\ref{app:readingrepair}).
-The reverse direction is less consistent.
-BidirLM gains little from tuning on top of centring in official text-to-audio retrieval.
-On WAXAL, e5's raw text-to-audio score also fails to improve despite its large audio-to-text gain (Appendix~\ref{app:corrections}).
-Improving a spoken query's ranking of texts does not guarantee an equal gain when text ranks recordings.
+\paragraph{Centring adds to the transfer from tuning.}
+\label{sec:centring}
+Centring alone improves all five families on WAXAL and adds to tuning in each of the four repaired families (Table~\ref{tab:fix}).
+Together, the corrections raise audio-to-text retrieval by 30 to 50 percentage points over the released scores. % source: tab:fix, combined corrections minus released, rounded
+This extra gain uses unlabelled clips and unpaired texts from the target language and speech setting, so it is target adaptation.
+The improvement for Gemma shows that strong read-speech retrieval leaves room for correction on spontaneous speech.
+In a separate Gemma pilot, centring alone gave the best result and tuning added no benefit (Appendix~\ref{app:corrections}).
 
-\paragraph{Gains can coexist with regressions.}
-Without centring, e5 improves its official FLEURS average but lowers 24 languages, all outside Africa. Adding centring removes those losses relative to the released baseline. % source: 6.7b
-LCO still loses on three languages with both corrections, and adding centring to tuned Jina lowers three languages relative to tuning alone (Table~\ref{tab:fourcells} and Appendix~\ref{app:maeb}). % source: 6.7b, 6.4
-On other audio tasks, tuned Jina retains or improves the measured English speech scores but loses 0.027 on environmental sounds (Table~\ref{tab:noharm}). % source: 6.8
-That drop is below the predeclared 0.05 cost threshold, but it is still a loss.
-These checks cover selected audio tasks, not all capabilities of every model.
+\paragraph{The transfer has limits.}
+The reverse retrieval direction is less consistent.
+On WAXAL, e5's raw text-to-audio score fails to improve despite its audio-to-text gain (Appendix~\ref{app:corrections}).
+Improving how a spoken query ranks texts does not guarantee an equal gain when text ranks recordings.
+Checks on other audio tasks also find a small environmental-sound loss for Jina, although the measured English speech scores hold or improve (Table~\ref{tab:noharm}).
+These checks cover selected tasks, not every capability of every model.
 
-\rqanswer{Answer to RQ3}{The gains transfer to languages absent from tuning, spontaneous speech and several model families (Table~\ref{tab:fix} and Figure~\ref{fig:open}). They do not preserve every score. Per-language regressions, weak reverse-direction gains and the environmental-sound loss rule out a blanket no-degradation claim.}
+\rqanswer{Answer to RQ3}{Read-speech tuning improves spontaneous audio-to-text retrieval in all four repaired families on WAXAL. Target-setting centring adds to those gains and also improves Gemma (Table~\ref{tab:fix}). The combined result uses unlabelled target data, and the gains do not extend equally to reverse retrieval or every other audio task.}

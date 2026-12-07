@@ -2,15 +2,12 @@
 \section{Methodology}
 \label{sec:setup}
 
-Our evaluation follows the four research questions.
-For RQ1, a cross-speaker test asks whether one recording retrieves the same sentence spoken by another person, without using text.
-This separates sentence matching from speech-text alignment.
-Layer-wise analysis then traces the failure within Jina nano.
-
-For RQ2, we compare audio-interface tuning and unlabelled centring, both separately and together.
-RQ3 tests their transfer to languages absent from tuning and to spontaneous speech, alongside checks for losses on other audio tasks.
-RQ4 changes the source language while keeping the tuning budget and recipe fixed.
-The following sections define the models, data and procedures used for these comparisons.
+Our evaluation separates language differences from changes in speech style.
+RQ1 compares retrieval and cross-speaker sentence matching between well-resourced and African low-resource languages on read speech, with layer-wise analysis in Jina nano.
+RQ2 measures recovery on read speech using audio-interface tuning and unlabelled centring, alone and together.
+RQ3 tests transfer from read-speech tuning to spontaneous speech and measures the added effect of centring in that target setting.
+RQ4 varies the tuning language and tests a shuffled-transcript control.
+We also check gains across model families and losses on individual languages or other audio tasks.
 
 \paragraph{Models and data.}
 The eight models cover five families, EmbeddingGemma~2 \citep{schechtervera2026embeddinggemma2}, Jina v5 omni nano and small \citep{hoenicke2026jina}, LCO-Embedding-Omni 3B and 7B \citep{xiao2025lco}, e5-omni 3B and 7B \citep{chen2026e5omni}, and BidirLM-Omni \citep{boizard2026bidirlm}.
@@ -49,7 +46,15 @@ The remaining encoder layers, the language model and the text path stay fixed.
 Thus ``interface tuning'' includes the final encoder layers, not only the projector.
 We use symmetric InfoNCE \citep{oord2018cpc} between each recording and its transcript vector, with AdamW, learning rates of $10^{-4}$ for the projector and $2\times10^{-5}$ for the encoder, temperature 0.05, batch size 24 and 120 steps. We retain the final checkpoint. % source: 6.3
 The same recipe is applied to other models, with architecture-specific parameter sets listed in Appendix~\ref{app:readingrepair}.
-RQ4 replaces Wolof with other source languages or shuffles its transcript pairs.
+
+\paragraph{Source languages and pairing control.}
+For RQ4, Wolof, Umbundu, Fula and Shona test whether the gain extends to other African sources.
+English provides a well-resourced comparison, while Persian, Mongolian, Khmer and Luxembourgish broaden the comparison beyond English.
+Every source uses FLEURS training data, the same ten-minute budget and the same tuning recipe.
+All source languages and training sentences are excluded from the source-comparison test groups.
+These choices permit comparisons within one corpus but do not match languages for linguistic similarity, speakers or recording conditions.
+The control keeps the Wolof clips and transcripts but shuffles their pairing.
+It tests whether correct supervision matters, without adding acoustic noise to the recordings.
 
 \paragraph{Unlabelled centring.}
 For each target language, we subtract the mean audio vector from every audio vector and the mean text vector from every text vector.

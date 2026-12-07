@@ -40,7 +40,8 @@ Alignment provides another possible explanation for poor retrieval.
 In image-text models, different modalities can occupy separate regions even within a shared embedding space \citep{liang2022mind}.
 Work on omni-modal embeddings also finds that differences in the distributions of vectors across modalities can make retrieval rankings less stable \citep{chen2026e5omni}.
 These findings motivate separating a failure to use speech information at the audio interface from a failure to align the final speech vectors with text.
-For spontaneous African speech, it remains unclear how much each stage contributes, how much small corrections can recover, and whether gains depend on the language used for tuning.
+For African LRLs, we need to establish where retrieval fails and how much can be recovered on read speech.
+Whether a correction transfers to spontaneous speech is a separate question, as is how its gains depend on the tuning language and the quality of its speech-text pairs.
 These questions determine what kind of additional training is needed and whether a repair will hold beyond the language and speech setting in which it was developed.
 
 \paragraph{Research questions.}
@@ -48,10 +49,10 @@ The evaluation addresses four questions.
 \begin{enumerate}
   \setlength{\itemsep}{3pt}
   \setlength{\parskip}{0pt}
-  \item[\textbf{RQ1}] Where does African-speech retrieval fail in omni-modal embedding models, at the audio interface or through a shift in the output space?
-  \item[\textbf{RQ2}] How much retrieval performance can be recovered at each stage through lightweight audio-interface tuning, unlabelled centring, or both?
-  \item[\textbf{RQ3}] Do these gains generalise across unseen languages, spontaneous speech, and model families without degrading other capabilities?
-  \item[\textbf{RQ4}] How sensitive is audio-interface tuning to the choice of source language?
+  \item[\textbf{RQ1}] Where does speech retrieval break down in omni-modal embedding models, and how do these failures differ between well-resourced and African low-resource languages?
+  \item[\textbf{RQ2}] How much can lightweight audio-interface tuning and unlabelled centring, separately or together, improve retrieval on read speech in African low-resource languages?
+  \item[\textbf{RQ3}] How well does audio-interface tuning on read speech transfer to spontaneous speech in African low-resource languages, and what does unlabelled centring add?
+  \item[\textbf{RQ4}] How do source-language choice and the quality of speech-text pairs affect the gains from audio-interface tuning?
 \end{enumerate}
 
 \paragraph{Contributions.}
