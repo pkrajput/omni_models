@@ -1,6 +1,6 @@
 # omni_models
 
-LaTeX source for **Where Omni Speech Retrieval Fails, and What Small Corrections Recover**.
+LaTeX source for **Small corrections recover performance on spontaneous speech for Omni models: A focused study on African languages**.
 
 ## Build
 
