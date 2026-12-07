@@ -1,11 +1,14 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-Omni embedding models make spoken search possible without an explicit transcription pipeline, but their read-speech averages can hide failures in African languages and spontaneous speech.
-Our results identify two partly separate problems, weak use of speech information at the audio interface and poor alignment of the final speech and text vectors.
-Small corrections at these stages recover much of the lost retrieval performance.
-Audio-interface tuning transfers beyond its source language and beyond read speech, while unlabelled centring helps models that already preserve sentence identity.
-Several African tuning sources give similar gains, although their advantage over the other tested sources remains unexplained.
-The gains are broad, but some languages and tasks regress.
-For an existing model, the first step should be to locate the failure and test whether a small correction can recover what the model already holds.
-That decision should rest on spontaneous speech and per-language evidence, as well as the benchmark average.
+Omni-modal embedding models offer a direct route to low-resource spoken search without an explicit transcription and translation pipeline.
+Yet strong read-speech averages can hide large failures on African languages and spontaneous speech.
+Across eight models from five families, we identify two partly separate problems, weak use of speech information at the audio interface and poor alignment of the final speech and text vectors.
+Audio-interface tuning on ten minutes of read speech from one African language transfers to languages absent from tuning and to spontaneous speech.
+Unlabelled centring improves all five families.
+Together, the corrections raise spontaneous audio-to-text retrieval on WAXAL by 30 to 50 percentage points across the four repaired families (Table~\ref{tab:fix}). % source: tab:fix, combined corrections minus released WAXAL scores, rounded
+
+The gains have limits.
+The advantage of the tested African tuning sources remains unexplained, reverse text-to-audio gains are less consistent, and scores fall on some languages and an environmental-sound task.
+For existing models, these findings support evaluating spontaneous speech and individual languages, locating the failure, and testing a small correction before collecting a large new training set.
+Poor retrieval alone is not enough to conclude that the model lacks useful speech representations.
