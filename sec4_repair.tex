@@ -25,15 +25,15 @@ The controlled comparisons in Table~\ref{tab:readingshort} provide additional au
     \midrule
     \multicolumn{5}{@{}l}{\emph{FLEURS, African languages only, \ttoa{} hit@5}} \\
     % source: apptab/four_cells.tex, 21 African languages
-    e5-omni-3B (21) & 0.226 & 0.705 & 0.433 & \textbf{0.889} \\
+    e5-3B (21) & 0.226 & 0.705 & 0.433 & \textbf{0.889} \\
     LCO-3B (21) & 0.617 & 0.843 & 0.745 & \textbf{0.888} \\
     % source: original tab:fix, nine African languages
-    BidirLM-Omni (9) & 0.471 & 0.667 & 0.486 & \textbf{0.682} \\
+    BidirLM (9) & 0.471 & 0.667 & 0.486 & \textbf{0.682} \\
     \midrule
     \multicolumn{5}{@{}l}{\emph{Official FLEURS task, 101 languages, \ttoa{} hit@5}} \\
-    EmbeddingGemma 2 & 0.977 & \textbf{0.983} & --    & -- \\
+    Gemma & 0.977 & \textbf{0.983} & --    & -- \\
     Jina nano        & 0.630$^{\ast}$ & -- & 0.839 & \textbf{0.860} \\
-    e5-omni-3B       & 0.543 & 0.829 & 0.638 & \textbf{0.907} \\
+    e5-3B       & 0.543 & 0.829 & 0.638 & \textbf{0.907} \\
     LCO-3B           & 0.798 & 0.872 & 0.844 & \textbf{0.891} \\
     \multicolumn{5}{@{}l}{\emph{Same data, each recording ranks the texts, \atot{} hit@5}} \\
     Jina nano        & 0.577 & 0.745 & 0.847 & \textbf{0.882} \\
@@ -67,7 +67,7 @@ Gemma already performs well on read speech and has less room to improve.
   \centering
   \includegraphics[width=\textwidth]{fig_open_curve3.pdf}
   % source: figures/fig_open_curve3.json (6.4, 6.7b four cells on all languages; Gemma: 4.4)
-  \caption{Transfer across the official FLEURS task after ten minutes of Wolof tuning. Each curve independently sorts the 101 languages by text-to-audio hit@5, so a rank need not denote the same language across curves. Dashed curves show released models, solid curves show tuning, and dotted curves add centring. Grey shows published EmbeddingGemma~2. Jina uses a published baseline, while e5 and LCO use our runs. LCO uses version 2605. Each repaired curve uses one seed, and the benchmark includes Wolof. Per-language regressions are discussed in Section~\ref{sec:repair}.}
+  \caption{Transfer across the official FLEURS task after ten minutes of Wolof tuning. Each curve independently sorts the 101 languages by text-to-audio hit@5, so a rank need not denote the same language across curves. Dashed curves show released models, solid curves show tuning, and dotted curves add centring. Grey shows published Gemma. Jina uses a published baseline, while e5 and LCO use our runs. LCO uses version 2605. Each repaired curve uses one seed, and the benchmark includes Wolof. Per-language regressions are discussed in Section~\ref{sec:repair}.}
   \label{fig:open}
 \end{figure*}
 

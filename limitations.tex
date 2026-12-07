@@ -15,9 +15,9 @@ The source side of our claim is therefore one African language, not any LRL. % s
 The source-language test and the shuffled-transcript control use one model and one seed per row; the Shona repair was run on the official task with one seed. % source: 6.3b, 9
 
 \paragraph{The repair.}
-It was applied to five models, Jina nano and LCO-3B with three seeds and Jina small, e5-omni-3B and BidirLM-Omni with one; e5-omni-7B was not run. % source: 9, 6.7b
-On BidirLM-Omni it raises audio-to-text retrieval but adds 0.015 on the official text-to-audio task, for a reason we did not find. % source: 6.7b, 6.7c
-On e5-omni-3B, without centring, it lowers 24 of 101 languages on the official task. % source: 6.7b
+It was applied to five models, Jina nano and LCO-3B with three seeds and Jina small, e5-3B and BidirLM with one; e5-7B was not run. % source: 9, 6.7b
+On BidirLM it raises audio-to-text retrieval but adds 0.015 on the official text-to-audio task, for a reason we did not find. % source: 6.7b, 6.7c
+On e5-3B, without centring, it lowers 24 of 101 languages on the official task. % source: 6.7b
 Part of the gain on FLEURS is adaptation to FLEURS, since the gain on Common Voice is about five times smaller and English gives about half the gain on FLEURS. % source: 6.6, 6.9
 After the repair 32 of 101 languages remain below 0.80 for Jina nano, and the leading model remains far above on the official tasks. % source: 6.4, 4.4
 The repair costs 0.027 on environmental sounds; its gain of 0.20 on English spoken question answering comes from a single run and was not predicted. % source: 6.8

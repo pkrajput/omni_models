@@ -16,11 +16,11 @@ This separates the transfer from paired read-speech training from the added use 
     Model & raw & centred & raw & centred \\
     \midrule
     \multicolumn{5}{@{}l}{\emph{Spontaneous speech, WAXAL, 19 African lang., \atot{} R@1}} \\
-    EmbeddingGemma 2 & 0.709 & \textbf{0.904} & --    & -- \\
+    Gemma & 0.709 & \textbf{0.904} & --    & -- \\
     Jina nano        & 0.245 & 0.412 & 0.646 & \textbf{0.741} \\
-    e5-omni-3B       & 0.042 & 0.314 & 0.365 & \textbf{0.501} \\
+    e5-3B       & 0.042 & 0.314 & 0.365 & \textbf{0.501} \\
     LCO-3B           & 0.363 & 0.615 & 0.581 & \textbf{0.664} \\
-    BidirLM-Omni     & 0.103 & 0.312 & 0.353 & \textbf{0.438} \\
+    BidirLM     & 0.103 & 0.312 & 0.353 & \textbf{0.438} \\
     \bottomrule
   \end{tabular}
   \caption{Transfer to spontaneous speech on WAXAL. Every condition uses the same 140 candidates in each of 19 African languages. Tuning uses ten minutes of FLEURS Wolof, which is absent from the test languages, and no WAXAL clip. Centring uses separate unlabelled clips and unpaired texts from each target language. Bold marks the best reported score per row. LCO-3B uses version 2605. Tuned Jina nano uses three seeds and the other tuned models use one. Dashes mark unreported cells in this protocol.}

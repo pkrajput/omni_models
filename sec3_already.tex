@@ -16,15 +16,15 @@ Table~\ref{tab:layers} then follows the representations through Jina nano to loc
     Model & Size & W-R & Afr. & W-R & Afr. \\
     \midrule
     \multicolumn{6}{@{}l}{\emph{14 W-R and 9 African languages, 200 candidates}} \\
-    EmbeddingGemma 2 & 0.58B & 0.958 & 0.931 & 1.00 & 1.00 \\
+    Gemma & 0.58B & 0.958 & 0.931 & 1.00 & 1.00 \\
     Jina nano        & 0.85B & 0.785 & \textbf{0.183} & 0.96 & \textbf{0.36} \\
     Jina small       & 1.26B & 0.834 & \textbf{0.345} & 0.97 & \textbf{0.51} \\
     LCO-3B           & 4.0B  & 0.995 & \textbf{0.495} & 1.00 & 0.90 \\
     \midrule
     \multicolumn{6}{@{}l}{\emph{4 W-R and 4 African languages, 140 candidates}} \\
-    BidirLM-Omni     & 2.0B  & 0.989 & \textbf{0.254} & 1.00 & \textbf{0.56} \\
-    e5-omni-3B       & 4.0B  & 0.752 & \textbf{0.023} & 0.84 & \textbf{0.34} \\
-    e5-omni-7B       & 8.3B  & 0.979 & \textbf{0.182} & 0.90 & \textbf{0.46} \\
+    BidirLM     & 2.0B  & 0.989 & \textbf{0.254} & 1.00 & \textbf{0.56} \\
+    e5-3B       & 4.0B  & 0.752 & \textbf{0.023} & 0.84 & \textbf{0.34} \\
+    e5-7B       & 8.3B  & 0.979 & \textbf{0.182} & 0.90 & \textbf{0.46} \\
     LCO-7B           & 8.3B  & 1.000 & \textbf{0.504} & 1.00 & 0.86 \\
     \bottomrule
   \end{tabular}
@@ -40,7 +40,7 @@ The pattern also appears in corpora outside FLEURS (Appendix~\ref{app:outside}).
 Gemma is the exception on read speech, with high scores in both language groups.
 
 \paragraph{Sentence identity and text alignment can fail separately.}
-The reading test is weak on African languages for both Jina models, both e5 models and BidirLM-Omni (Table~\ref{tab:gap}).
+The reading test is weak on African languages for both Jina models, both e5 models and BidirLM (Table~\ref{tab:gap}).
 Poor transcript retrieval in these models is accompanied by weak matching between recordings of the same sentence.
 LCO retains sentence identity much better despite poor transcript retrieval.
 Gemma succeeds on both tests in this read-speech comparison.

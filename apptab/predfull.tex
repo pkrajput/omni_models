@@ -9,20 +9,20 @@
     Model & W-R & Afr. & Class & written & Held & raw & centred & raw \ra{} centred & removed \\
     \midrule
     \multicolumn{10}{@{}l}{\emph{Used to set the rule}} \\
-    EmbeddingGemma 2 & 1.00 & 1.00 & shift & -- & -- & -- & -- & -- & n/a \\
+    Gemma & 1.00 & 1.00 & shift & -- & -- & -- & -- & -- & n/a \\
     LCO-3B & 1.00 & 0.90 & shift & -- & -- & 1.000 / 0.536 & 1.000 / 0.770 & 0.495 \ra{} 0.730 & 50\% \\
     Jina nano & 0.96 & 0.36 & reading & -- & -- & -- & -- & -- & 33\% \\
     \midrule
     \multicolumn{10}{@{}l}{\emph{Class and prediction written by the script before it measured retrieval (dates of November 2026)}} \\
-    e5-omni-3B & 0.84 & 0.34 & reading & 14, 11:33 & yes & 0.752 / 0.023 & 0.998 / 0.479 & 0.086 \ra{} 0.586 & 29\% \\
-    BidirLM-Omni 2.5B & 1.00 & 0.56 & reading & 17, 12:53 & yes & 0.989 / 0.254 & 0.998 / 0.557 & 0.434 \ra{} 0.580 & 40\% \\
+    e5-3B & 0.84 & 0.34 & reading & 14, 11:33 & yes & 0.752 / 0.023 & 0.998 / 0.479 & 0.086 \ra{} 0.586 & 29\% \\
+    BidirLM & 1.00 & 0.56 & reading & 17, 12:53 & yes & 0.989 / 0.254 & 0.998 / 0.557 & 0.434 \ra{} 0.580 & 40\% \\
     LCO-7B & 1.00 & 0.86 & shift & 18, 11:01 & \textbf{no} & 1.000 / 0.504 & 1.000 / 0.641 & 0.470 \ra{} 0.602 & 28\% \\
-    e5-omni-7B & 0.90 & 0.46 & reading & 18, 11:27 & yes & 0.979 / 0.182 & 0.998 / 0.511 & 0.200 \ra{} 0.593 & 39\% \\
+    e5-7B & 0.90 & 0.46 & reading & 18, 11:27 & yes & 0.979 / 0.182 & 0.998 / 0.511 & 0.200 \ra{} 0.593 & 39\% \\
     \midrule
     \multicolumn{10}{@{}l}{\emph{Out of scope, not counted}} \\
     Nemotron-3B (NVIDIA) & 0.33 & 0.43 & reading & 14, 11:35 & -- & 0.375 / 0.041 & 0.459 / 0.234 & 0.062 \ra{} 0.257 & 33\% \\
     \bottomrule
   \end{tabular}
-  \caption{The reading test and the prospective predictions. Protocol: four well-resourced (W-R) and four African (Afr.) languages of FLEURS; reading test on 50 sentences; retrieval on 140 clips per language, means on 50 other clips and texts. ``Gap removed'': share of the \atot{} gap between the two groups removed by centring both sides; Gemma has almost no gap on FLEURS; for Jina nano the share is computed with centring on 140 candidates, and the retrieval figures of LCO-3B come from the experiment of its repair (Appendix~\ref{app:readingrepair}). The three models of the first block were examined before the rule was fixed. Reading scores of LCO-7B and e5-omni-7B to three decimals: 0.865 and 0.455.}
+  \caption{The reading test and the prospective predictions. Protocol: four well-resourced (W-R) and four African (Afr.) languages of FLEURS; reading test on 50 sentences; retrieval on 140 clips per language, means on 50 other clips and texts. ``Gap removed'': share of the \atot{} gap between the two groups removed by centring both sides; Gemma has almost no gap on FLEURS; for Jina nano the share is computed with centring on 140 candidates, and the retrieval figures of LCO-3B come from the experiment of its repair (Appendix~\ref{app:readingrepair}). The three models of the first block were examined before the rule was fixed. Reading scores of LCO-7B and e5-7B to three decimals: 0.865 and 0.455.}
   \label{tab:predfull}
 \end{table}

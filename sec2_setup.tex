@@ -3,9 +3,13 @@
 \label{sec:setup}
 
 \paragraph{Models and data.}
-The eight models cover five families, EmbeddingGemma~2 \citep{schechtervera2026embeddinggemma2}, Jina v5 omni nano and small \citep{hoenicke2026jina}, LCO-Embedding-Omni 3B and 7B \citep{xiao2025lco}, e5-omni 3B and 7B \citep{chen2026e5omni}, and BidirLM-Omni \citep{boizard2026bidirlm}.
-Their sizes range from 0.58B to 8.3B parameters, excluding the unused image encoder (Appendix~\ref{app:models}). % source: original sec2_setup, model sizes
-We use ``Gemma'' for EmbeddingGemma~2 below.
+We evaluate eight models from five families.
+EmbeddingGemma~2 is shortened to Gemma.
+The jina-embeddings-v5-omni-nano and jina-embeddings-v5-omni-small models are shortened to Jina nano and Jina small.
+LCO-Embedding-Omni-3B and LCO-Embedding-Omni-7B are shortened to LCO-3B and LCO-7B, and e5-omni-3B and e5-omni-7B to e5-3B and e5-7B.
+BidirLM-Omni-2.5B-Embedding is shortened to BidirLM.
+We use these shorthands throughout the paper. Appendix~\ref{app:models} gives the model references and identifiers.
+Their sizes range from 0.58B to 8.3B parameters, excluding the unused image encoder. % source: original sec2_setup, model sizes
 FLEURS supplies read speech in 14 well-resourced and nine African languages for the main diagnostic comparison \citep{conneau2023fleurs}. % source: original sec2_setup
 Smaller comparisons use four languages per group, as stated in each table.
 WAXAL supplies image-prompted spontaneous speech in 19 African languages \citep{diack2026waxal}.
